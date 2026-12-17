@@ -1,0 +1,605 @@
+{
+  "schema_version": 1,
+  "name": "swe-bench-first-phase-candidates-v1",
+  "status": "for-review",
+  "reviewed_on": "2026-10-08",
+  "purpose": "A manually reviewed shortlist of 12 isolated tasks; not the selected execution manifest.",
+  "dataset": {
+    "name": "SWE-bench/SWE-bench_Verified",
+    "split": "test",
+    "revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+    "url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified/tree/78f471bf655a3137b2e8a75af1501690ec009ec3",
+    "file": "data/test-00000-of-00001.parquet",
+    "file_sha256": "030cfd7f2a704c4c0226e7f104c725a3b41230b1d3517f9c915ad7ea5be3fa25",
+    "rows": 500
+  },
+  "published_reference": {
+    "repository": "https://github.com/daseinlabs/code-compression-bench",
+    "revision": "466077f002e6ef71fe5e8f24fc1c930edd4e3691",
+    "results_path": "results/2026-07-04",
+    "arm": "A0",
+    "reported_model": "claude-sonnet-4-6",
+    "reported_provider": "Vertex",
+    "reported_scaffold": "Headless Claude Code",
+    "selection_caveat": "The reference repository selected its 100 most expensive baseline tasks. This shortlist is not a representative sample of all 500 Verified tasks.",
+    "raw_run_artifacts_regraded_locally": false,
+    "files": {
+      "tasks.json": {
+        "url": "https://github.com/daseinlabs/code-compression-bench/blob/466077f002e6ef71fe5e8f24fc1c930edd4e3691/tasks.json",
+        "sha256": "56ef5f4260d5d92d0701fd9aa3b20ff64143381f5e1d7170ddc3915bb7a7c2d5"
+      },
+      "results/2026-07-04/paired.csv": {
+        "url": "https://github.com/daseinlabs/code-compression-bench/blob/466077f002e6ef71fe5e8f24fc1c930edd4e3691/results/2026-07-04/paired.csv",
+        "sha256": "4553d0b31cc695740125c22a24cdfd27dbc89f73e7f0474b7c0b084de048932f"
+      },
+      "results/2026-07-04/summary_rich.json": {
+        "url": "https://github.com/daseinlabs/code-compression-bench/blob/466077f002e6ef71fe5e8f24fc1c930edd4e3691/results/2026-07-04/summary_rich.json",
+        "sha256": "2586b193ccf332062783f27a0adff2707afd99cfe8dc7690b4a45a36a338d758"
+      }
+    }
+  },
+  "duration_bands": {
+    "basis": "One published baseline observation, not measured Gemini duration or task difficulty.",
+    "short": {
+      "max_reported_wall_s": 120
+    },
+    "medium": {
+      "min_reported_wall_s_exclusive": 120,
+      "max_reported_wall_s": 360
+    },
+    "long": {
+      "min_reported_wall_s_exclusive": 360,
+      "max_reported_wall_s": 720
+    }
+  },
+  "reference_totals": {
+    "task_count": 12,
+    "repository_count": 10,
+    "reported_pass_count": 11,
+    "reported_wall_s_sum": 3519.1,
+    "input_tokens_total_including_cache": 22526833,
+    "cache_read_input_tokens": 21947901,
+    "cache_write_input_tokens": 518795,
+    "uncached_input_tokens": 60137,
+    "output_tokens": 186178,
+    "reported_model_cost_usd": 10.6316
+  },
+  "hypothetical_repricing": {
+    "is_forecast": false,
+    "usage_basis": "Published baseline usage; all arms and repetitions assumed to repeat that usage for arithmetic only.",
+    "flat_rates_usd_per_million": {
+      "all_input_including_cache": 2,
+      "output": 2
+    },
+    "cache_discount_rates_usd_per_million": {
+      "uncached_input": 2,
+      "cache_write_input": 2,
+      "cache_read_input": 0.2,
+      "output": 2
+    },
+    "one_baseline_pass_usd": {
+      "flat": 45.426022,
+      "cache_discount": 5.9198
+    },
+    "excluded_costs": [
+      "environment preparation",
+      "grading",
+      "infrastructure",
+      "compression services",
+      "retries or changes in agent path",
+      "cache storage charges"
+    ]
+  },
+  "candidates": [
+    {
+      "upstream_id": "sympy__sympy-12096",
+      "source": "swe-bench",
+      "repository": "sympy/sympy",
+      "language": "Python",
+      "provisional_duration_band": "short",
+      "description": "Evaluate nested implemented functions numerically.",
+      "coverage_tags": [
+        "source-read",
+        "numeric-result",
+        "small-reproduction"
+      ],
+      "selection_reason": "Small symbolic example; intended to include a case with little useful compression.",
+      "coverage_evidence": "Inferred from the problem statement and grading metadata; tool-output distributions have not been measured.",
+      "upstream_snapshot": {
+        "base_commit": "d7c3045115693e887bcd03599b7ca4650ac5f2cb",
+        "environment_setup_commit": "50b81f9f6be151014501ffac44e5dc6b2416938f",
+        "version": "1.0",
+        "problem_statement_sha256": "a633664578299e2b65570564c49bb08d3e5bfb7fe7d230c64d1d7525d2fb9718"
+      },
+      "grading": {
+        "method": "Official SWE-bench failure-to-pass and pass-to-pass checks",
+        "fail_to_pass_count": 1,
+        "pass_to_pass_count": 43,
+        "preflight_status": "pending",
+        "harness_revision": null,
+        "image_digest": null
+      },
+      "published_baseline": {
+        "observation_count": 1,
+        "reported_success": true,
+        "reported_wall_s": 51.9,
+        "reported_steps": 16,
+        "input_tokens_total_including_cache": 615736,
+        "cache_read_input_tokens": 600858,
+        "cache_write_input_tokens": 14214,
+        "uncached_input_tokens": 664,
+        "output_tokens": 2426,
+        "max_prompt_tokens": 43703,
+        "reported_model_cost_usd": 0.2719
+      }
+    },
+    {
+      "upstream_id": "matplotlib__matplotlib-24026",
+      "source": "swe-bench",
+      "repository": "matplotlib/matplotlib",
+      "language": "Python",
+      "provisional_duration_band": "short",
+      "description": "Preserve plot colour cycling when using stackplot.",
+      "coverage_tags": [
+        "source-read",
+        "traceback",
+        "plot-test"
+      ],
+      "selection_reason": "Colour aliases and plot state need to survive output transformations.",
+      "coverage_evidence": "Inferred from the problem statement and grading metadata; tool-output distributions have not been measured.",
+      "upstream_snapshot": {
+        "base_commit": "14c96b510ebeba40f573e512299b1976f35b620e",
+        "environment_setup_commit": "73909bcb408886a22e2b84581d6b9e6d9907c813",
+        "version": "3.6",
+        "problem_statement_sha256": "4ee911f96026baf36281275f48621c1a645938de534397eb62e8411bfbd8a34d"
+      },
+      "grading": {
+        "method": "Official SWE-bench failure-to-pass and pass-to-pass checks",
+        "fail_to_pass_count": 2,
+        "pass_to_pass_count": 764,
+        "preflight_status": "pending",
+        "harness_revision": null,
+        "image_digest": null
+      },
+      "published_baseline": {
+        "observation_count": 1,
+        "reported_success": true,
+        "reported_wall_s": 72.0,
+        "reported_steps": 14,
+        "input_tokens_total_including_cache": 556757,
+        "cache_read_input_tokens": 540054,
+        "cache_write_input_tokens": 15528,
+        "uncached_input_tokens": 1175,
+        "output_tokens": 4081,
+        "max_prompt_tokens": 45017,
+        "reported_model_cost_usd": 0.285
+      }
+    },
+    {
+      "upstream_id": "astropy__astropy-13033",
+      "source": "swe-bench",
+      "repository": "astropy/astropy",
+      "language": "Python",
+      "provisional_duration_band": "short",
+      "description": "Explain which required TimeSeries columns are missing.",
+      "coverage_tags": [
+        "source-read",
+        "exact-error-message",
+        "traceback"
+      ],
+      "selection_reason": "Diagnostic wording matters; retain a candidate whose published baseline failed.",
+      "coverage_evidence": "Inferred from the problem statement and grading metadata; tool-output distributions have not been measured.",
+      "upstream_snapshot": {
+        "base_commit": "298ccb478e6bf092953bca67a3d29dc6c35f6752",
+        "environment_setup_commit": "298ccb478e6bf092953bca67a3d29dc6c35f6752",
+        "version": "4.3",
+        "problem_statement_sha256": "a295c83e68ff62290947b0796b75659b94621b7f2340d6f0055512d04be3f1d1"
+      },
+      "grading": {
+        "method": "Official SWE-bench failure-to-pass and pass-to-pass checks",
+        "fail_to_pass_count": 1,
+        "pass_to_pass_count": 20,
+        "preflight_status": "pending",
+        "harness_revision": null,
+        "image_digest": null
+      },
+      "published_baseline": {
+        "observation_count": 1,
+        "reported_success": false,
+        "reported_wall_s": 83.6,
+        "reported_steps": 15,
+        "input_tokens_total_including_cache": 589407,
+        "cache_read_input_tokens": 571341,
+        "cache_write_input_tokens": 16848,
+        "uncached_input_tokens": 1218,
+        "output_tokens": 4251,
+        "max_prompt_tokens": 46337,
+        "reported_model_cost_usd": 0.302
+      }
+    },
+    {
+      "upstream_id": "psf__requests-5414",
+      "source": "swe-bench",
+      "repository": "psf/requests",
+      "language": "Python",
+      "provisional_duration_band": "short",
+      "description": "Raise the intended exception for an invalid hostname.",
+      "coverage_tags": [
+        "source-read",
+        "exact-error-type",
+        "structured-environment-info"
+      ],
+      "selection_reason": "Compact exception-handling issue with a JSON environment report in the prompt.",
+      "coverage_evidence": "Inferred from the problem statement and grading metadata; tool-output distributions have not been measured.",
+      "upstream_snapshot": {
+        "base_commit": "39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e",
+        "environment_setup_commit": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6",
+        "version": "2.26",
+        "problem_statement_sha256": "08faa0ea47836476b5f4b3709c06a00569996ccc654011299f9c8587cd7007ba"
+      },
+      "grading": {
+        "method": "Official SWE-bench failure-to-pass and pass-to-pass checks",
+        "fail_to_pass_count": 1,
+        "pass_to_pass_count": 130,
+        "preflight_status": "pending",
+        "harness_revision": null,
+        "image_digest": null
+      },
+      "published_baseline": {
+        "observation_count": 1,
+        "reported_success": true,
+        "reported_wall_s": 80.8,
+        "reported_steps": 18,
+        "input_tokens_total_including_cache": 627262,
+        "cache_read_input_tokens": 610770,
+        "cache_write_input_tokens": 15541,
+        "uncached_input_tokens": 951,
+        "output_tokens": 4406,
+        "max_prompt_tokens": 45030,
+        "reported_model_cost_usd": 0.3105
+      }
+    },
+    {
+      "upstream_id": "pytest-dev__pytest-7205",
+      "source": "swe-bench",
+      "repository": "pytest-dev/pytest",
+      "language": "Python",
+      "provisional_duration_band": "medium",
+      "description": "Display bytes fixture parameters without triggering BytesWarning.",
+      "coverage_tags": [
+        "source-read",
+        "test-log",
+        "traceback",
+        "cli-output"
+      ],
+      "selection_reason": "Nested tracebacks and CLI output make warning and byte-string details important.",
+      "coverage_evidence": "Inferred from the problem statement and grading metadata; tool-output distributions have not been measured.",
+      "upstream_snapshot": {
+        "base_commit": "5e7f1ab4bf58e473e5d7f878eb2b499d7deabd29",
+        "environment_setup_commit": "678c1a0745f1cf175c442c719906a1f13e496910",
+        "version": "5.4",
+        "problem_statement_sha256": "088371cacf194b0c57058002e7701c7ce885d7c4548fa25d6757305fc33d7ed1"
+      },
+      "grading": {
+        "method": "Official SWE-bench failure-to-pass and pass-to-pass checks",
+        "fail_to_pass_count": 10,
+        "pass_to_pass_count": 16,
+        "preflight_status": "pending",
+        "harness_revision": null,
+        "image_digest": null
+      },
+      "published_baseline": {
+        "observation_count": 1,
+        "reported_success": true,
+        "reported_wall_s": 166.2,
+        "reported_steps": 40,
+        "input_tokens_total_including_cache": 1785339,
+        "cache_read_input_tokens": 1755172,
+        "cache_write_input_tokens": 28241,
+        "uncached_input_tokens": 1926,
+        "output_tokens": 8476,
+        "max_prompt_tokens": 57730,
+        "reported_model_cost_usd": 0.7654
+      }
+    },
+    {
+      "upstream_id": "scikit-learn__scikit-learn-13124",
+      "source": "swe-bench",
+      "repository": "scikit-learn/scikit-learn",
+      "language": "Python",
+      "provisional_duration_band": "medium",
+      "description": "Shuffle samples within each class in StratifiedKFold.",
+      "coverage_tags": [
+        "source-read",
+        "numeric-array",
+        "random-seed"
+      ],
+      "selection_reason": "Numerical arrays and seeds need exact preservation.",
+      "coverage_evidence": "Inferred from the problem statement and grading metadata; tool-output distributions have not been measured.",
+      "upstream_snapshot": {
+        "base_commit": "9f0b959a8c9195d1b6e203f08b698e052b426ca9",
+        "environment_setup_commit": "7813f7efb5b2012412888b69e73d76f2df2b50b6",
+        "version": "0.21",
+        "problem_statement_sha256": "e4b5e3d5f7d9caee0d460a28e1d4014ef402cbeb55ace8996a8f80511c98c3fe"
+      },
+      "grading": {
+        "method": "Official SWE-bench failure-to-pass and pass-to-pass checks",
+        "fail_to_pass_count": 1,
+        "pass_to_pass_count": 60,
+        "preflight_status": "pending",
+        "harness_revision": null,
+        "image_digest": null
+      },
+      "published_baseline": {
+        "observation_count": 1,
+        "reported_success": true,
+        "reported_wall_s": 196.2,
+        "reported_steps": 15,
+        "input_tokens_total_including_cache": 663070,
+        "cache_read_input_tokens": 630648,
+        "cache_write_input_tokens": 29319,
+        "uncached_input_tokens": 3103,
+        "output_tokens": 11224,
+        "max_prompt_tokens": 58808,
+        "reported_model_cost_usd": 0.4768
+      }
+    },
+    {
+      "upstream_id": "pydata__xarray-4966",
+      "source": "swe-bench",
+      "repository": "pydata/xarray",
+      "language": "Python",
+      "provisional_duration_band": "medium",
+      "description": "Decode unsigned bytes as signed when metadata requests it.",
+      "coverage_tags": [
+        "source-read",
+        "numeric-array",
+        "dtype",
+        "warning"
+      ],
+      "selection_reason": "Adds dtype, metadata, negative-number and warning coverage.",
+      "coverage_evidence": "Inferred from the problem statement and grading metadata; tool-output distributions have not been measured.",
+      "upstream_snapshot": {
+        "base_commit": "37522e991a32ee3c0ad1a5ff8afe8e3eb1885550",
+        "environment_setup_commit": "1c198a191127c601d091213c4b3292a8bb3054e1",
+        "version": "0.12",
+        "problem_statement_sha256": "2ec61276a1a4afebd955dd7404328821ff6626c57ad13b69003d78eb3939e957"
+      },
+      "grading": {
+        "method": "Official SWE-bench failure-to-pass and pass-to-pass checks",
+        "fail_to_pass_count": 4,
+        "pass_to_pass_count": 21,
+        "preflight_status": "pending",
+        "harness_revision": null,
+        "image_digest": null
+      },
+      "published_baseline": {
+        "observation_count": 1,
+        "reported_success": true,
+        "reported_wall_s": 264.6,
+        "reported_steps": 31,
+        "input_tokens_total_including_cache": 1431848,
+        "cache_read_input_tokens": 1402660,
+        "cache_write_input_tokens": 27212,
+        "uncached_input_tokens": 1976,
+        "output_tokens": 5823,
+        "max_prompt_tokens": 56701,
+        "reported_model_cost_usd": 0.6161
+      }
+    },
+    {
+      "upstream_id": "pylint-dev__pylint-6386",
+      "source": "swe-bench",
+      "repository": "pylint-dev/pylint",
+      "language": "Python",
+      "provisional_duration_band": "medium",
+      "description": "Make the short verbose flag work without an argument.",
+      "coverage_tags": [
+        "source-read",
+        "cli-output",
+        "help-text",
+        "test-log"
+      ],
+      "selection_reason": "Adds command-line parsing and help-message coverage.",
+      "coverage_evidence": "Inferred from the problem statement and grading metadata; tool-output distributions have not been measured.",
+      "upstream_snapshot": {
+        "base_commit": "754b487f4d892e3d4872b6fc7468a71db4e31c13",
+        "environment_setup_commit": "680edebc686cad664bbed934a490aeafa775f163",
+        "version": "2.14",
+        "problem_statement_sha256": "5a767dafdd95cd6eef40ba263e539f02b0f86d745a804a7bc792d1a8c8b59a41"
+      },
+      "grading": {
+        "method": "Official SWE-bench failure-to-pass and pass-to-pass checks",
+        "fail_to_pass_count": 1,
+        "pass_to_pass_count": 7,
+        "preflight_status": "pending",
+        "harness_revision": null,
+        "image_digest": null
+      },
+      "published_baseline": {
+        "observation_count": 1,
+        "reported_success": true,
+        "reported_wall_s": 329.9,
+        "reported_steps": 47,
+        "input_tokens_total_including_cache": 2769932,
+        "cache_read_input_tokens": 2719556,
+        "cache_write_input_tokens": 49651,
+        "uncached_input_tokens": 725,
+        "output_tokens": 13760,
+        "max_prompt_tokens": 79140,
+        "reported_model_cost_usd": 1.2106
+      }
+    },
+    {
+      "upstream_id": "sphinx-doc__sphinx-8593",
+      "source": "swe-bench",
+      "repository": "sphinx-doc/sphinx",
+      "language": "Python",
+      "provisional_duration_band": "long",
+      "description": "Include variables explicitly marked public in generated docs.",
+      "coverage_tags": [
+        "source-read",
+        "documentation-build",
+        "markup",
+        "test-log"
+      ],
+      "selection_reason": "Adds documentation builds and exact markup handling.",
+      "coverage_evidence": "Inferred from the problem statement and grading metadata; tool-output distributions have not been measured.",
+      "upstream_snapshot": {
+        "base_commit": "07983a5a8704ad91ae855218ecbda1c8598200ca",
+        "environment_setup_commit": "4f8cb861e3b29186b38248fe81e4944fd987fcce",
+        "version": "3.5",
+        "problem_statement_sha256": "d7a0b222ecda2268846b70d86cee54c8162748aacb047519b2e657c3c18dc962"
+      },
+      "grading": {
+        "method": "Official SWE-bench failure-to-pass and pass-to-pass checks",
+        "fail_to_pass_count": 2,
+        "pass_to_pass_count": 1,
+        "preflight_status": "pending",
+        "harness_revision": null,
+        "image_digest": null
+      },
+      "published_baseline": {
+        "observation_count": 1,
+        "reported_success": true,
+        "reported_wall_s": 453.8,
+        "reported_steps": 65,
+        "input_tokens_total_including_cache": 3172697,
+        "cache_read_input_tokens": 3079692,
+        "cache_write_input_tokens": 64923,
+        "uncached_input_tokens": 28082,
+        "output_tokens": 24626,
+        "max_prompt_tokens": 81340,
+        "reported_model_cost_usd": 1.4855
+      }
+    },
+    {
+      "upstream_id": "sympy__sympy-13551",
+      "source": "swe-bench",
+      "repository": "sympy/sympy",
+      "language": "Python",
+      "provisional_duration_band": "long",
+      "description": "Correct evaluation of a product containing summed terms.",
+      "coverage_tags": [
+        "source-read",
+        "symbolic-expression",
+        "numeric-result"
+      ],
+      "selection_reason": "Longer symbolic investigation alongside the short SymPy candidate.",
+      "coverage_evidence": "Inferred from the problem statement and grading metadata; tool-output distributions have not been measured.",
+      "upstream_snapshot": {
+        "base_commit": "9476425b9e34363c2d9ac38e9f04aa75ae54a775",
+        "environment_setup_commit": "ec9e3c0436fbff934fa84e22bf07f1b3ef5bfac3",
+        "version": "1.1",
+        "problem_statement_sha256": "9ab38d31087d297db60978aeca658666788926a0235df297346836b93872311f"
+      },
+      "grading": {
+        "method": "Official SWE-bench failure-to-pass and pass-to-pass checks",
+        "fail_to_pass_count": 1,
+        "pass_to_pass_count": 17,
+        "preflight_status": "pending",
+        "harness_revision": null,
+        "image_digest": null
+      },
+      "published_baseline": {
+        "observation_count": 1,
+        "reported_success": true,
+        "reported_wall_s": 574.6,
+        "reported_steps": 52,
+        "input_tokens_total_including_cache": 2324789,
+        "cache_read_input_tokens": 2248528,
+        "cache_write_input_tokens": 75497,
+        "uncached_input_tokens": 764,
+        "output_tokens": 31548,
+        "max_prompt_tokens": 82797,
+        "reported_model_cost_usd": 1.1357
+      }
+    },
+    {
+      "upstream_id": "django__django-15268",
+      "source": "swe-bench",
+      "repository": "django/django",
+      "language": "Python",
+      "provisional_duration_band": "long",
+      "description": "Merge redundant migration operations while preserving ordering.",
+      "coverage_tags": [
+        "source-read",
+        "migration",
+        "operation-order",
+        "test-log"
+      ],
+      "selection_reason": "Ordered migration operations add framework and regression coverage.",
+      "coverage_evidence": "Inferred from the problem statement and grading metadata; tool-output distributions have not been measured.",
+      "upstream_snapshot": {
+        "base_commit": "0ab58c120939093fea90822f376e1866fc714d1f",
+        "environment_setup_commit": "647480166bfe7532e8c471fef0146e3a17e6c0c9",
+        "version": "4.1",
+        "problem_statement_sha256": "d924c4fce88325ef036717d83eec6886a45e706bcdb2990f20049ed3d6377f07"
+      },
+      "grading": {
+        "method": "Official SWE-bench failure-to-pass and pass-to-pass checks",
+        "fail_to_pass_count": 3,
+        "pass_to_pass_count": 130,
+        "preflight_status": "pending",
+        "harness_revision": null,
+        "image_digest": null
+      },
+      "published_baseline": {
+        "observation_count": 1,
+        "reported_success": true,
+        "reported_wall_s": 580.6,
+        "reported_steps": 72,
+        "input_tokens_total_including_cache": 3928920,
+        "cache_read_input_tokens": 3797937,
+        "cache_write_input_tokens": 112507,
+        "uncached_input_tokens": 18476,
+        "output_tokens": 42533,
+        "max_prompt_tokens": 83664,
+        "reported_model_cost_usd": 1.8164
+      }
+    },
+    {
+      "upstream_id": "matplotlib__matplotlib-24177",
+      "source": "swe-bench",
+      "repository": "matplotlib/matplotlib",
+      "language": "Python",
+      "provisional_duration_band": "long",
+      "description": "Autoscale the density axis of step histograms correctly.",
+      "coverage_tags": [
+        "source-read",
+        "numeric-array",
+        "plot-test",
+        "test-log"
+      ],
+      "selection_reason": "Longer plotting investigation; the prompt includes screenshots and a text reproduction.",
+      "coverage_evidence": "Inferred from the problem statement and grading metadata; tool-output distributions have not been measured.",
+      "upstream_snapshot": {
+        "base_commit": "493d608e39d32a67173c23a7bbc47d6bfedcef61",
+        "environment_setup_commit": "73909bcb408886a22e2b84581d6b9e6d9907c813",
+        "version": "3.6",
+        "problem_statement_sha256": "1e6d6a06f568bc8745d92ec2649e97912a1fbacf7a85df9fa976435714b537d5"
+      },
+      "grading": {
+        "method": "Official SWE-bench failure-to-pass and pass-to-pass checks",
+        "fail_to_pass_count": 1,
+        "pass_to_pass_count": 768,
+        "preflight_status": "pending",
+        "harness_revision": null,
+        "image_digest": null
+      },
+      "published_baseline": {
+        "observation_count": 1,
+        "reported_success": true,
+        "reported_wall_s": 664.9,
+        "reported_steps": 56,
+        "input_tokens_total_including_cache": 4061076,
+        "cache_read_input_tokens": 3990685,
+        "cache_write_input_tokens": 69314,
+        "uncached_input_tokens": 1077,
+        "output_tokens": 33024,
+        "max_prompt_tokens": 98803,
+        "reported_model_cost_usd": 1.9557
+      }
+    }
+  ]
+}

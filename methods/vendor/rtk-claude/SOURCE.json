@@ -1,0 +1,9 @@
+{
+  "generator": "rtk 0.51.0 (sha256 b947215511bfd8f5f6eb12c6b6d4a9f70b72e9ce37442cfa4df2352b033cd0ea): HOME=<empty> rtk init -g",
+  "files": {
+    "RTK.md": "~/.claude/RTK.md as written by rtk init -g (awareness: default)",
+    "CLAUDE.md": "~/.claude/CLAUDE.md as written by rtk init -g into an empty home",
+    "settings.json": "~/.claude/settings.json as written by rtk init -g: PreToolUse Bash hook `rtk hook claude`"
+  },
+  "not_installed": "~/.config/rtk/filters.toml, an empty user-filter template rtk init also writes"
+}

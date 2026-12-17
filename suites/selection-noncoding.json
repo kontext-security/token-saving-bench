@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "name": "noncoding-selection-v1",
+  "status": "frozen",
+  "purpose": "The 14 document and data tasks selected after the pilot on 9 November 2026.",
+  "harbor_revision": "9c7a39b991d7e2205019f6be0598cbd22d84bfc3",
+  "candidates_manifest": "suites/candidates/noncoding-v1.json",
+  "sources": {
+    "aa-lcr": {
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+      "dataset": "ArtificialAnalysis/AA-LCR",
+      "revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e"
+    },
+    "dabstep": {
+      "url": "https://huggingface.co/datasets/adyen/DABstep",
+      "dataset": "adyen/DABstep",
+      "revision": "73c12f6e2b14890830ff10a1a23963653b2cb2a5"
+    },
+    "spreadsheetbench-verified": {
+      "url": "https://github.com/RUCKBReasoning/SpreadsheetBench",
+      "dataset": "spreadsheetbench_verified_400",
+      "revision": "49b73a94775fb489063f60ca1865e3a650079a79"
+    }
+  },
+  "tasks": [
+    {
+      "id": "aa-lcr-4",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-4",
+      "duration_band": "medium",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "long-documents",
+        "cross-document",
+        "academic"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "Academic papers.",
+      "task_sha256": "8e1ba63b44e8b1c6e015faaedf53addcd1a631f830770094d1f1241981c9cae2"
+    },
+    {
+      "id": "aa-lcr-21",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-21",
+      "duration_band": "medium",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "long-documents",
+        "financial-report",
+        "single-value"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "Company results, one number.",
+      "task_sha256": "41b4b9a2797d7b0b0f40a328263ae53c622b04dc009f3167fa4815ddf241524e"
+    },
+    {
+      "id": "aa-lcr-45",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-45",
+      "duration_band": "medium",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "long-documents",
+        "transcripts",
+        "presence-check"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "Transcripts, is one analyst present anywhere.",
+      "task_sha256": "fad2712f4181c4749ddd68ac568c15d53696bddcd2ed165c989d2aebb6fe0107"
+    },
+    {
+      "id": "aa-lcr-74",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-74",
+      "duration_band": "medium",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "long-documents",
+        "many-files",
+        "list-answer"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "22 consultation submissions, list answer.",
+      "task_sha256": "92860df57d5b3b0f9e132a4041f9a4f171e9401fda7fd573d86dee67ba8f1017"
+    },
+    {
+      "id": "aa-lcr-83",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-83",
+      "duration_band": "medium",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "long-documents",
+        "legal",
+        "counting"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "Legal (SB 1047).",
+      "task_sha256": "06ae2b9933859f2a0035f2fca74cbbaebbf4336caf1c6bbdb6ba0469ad347635"
+    },
+    {
+      "id": "aa-lcr-88",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-88",
+      "duration_band": "medium",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "long-documents",
+        "industry-report",
+        "numeric-estimate"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "Industry reports, numeric estimate.",
+      "task_sha256": "1ef099a30ad96a978c8640c42d27a8cdd344ecbb65f5a547ddc4e940d160032e"
+    },
+    {
+      "id": "aa-lcr-95",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-95",
+      "duration_band": "medium",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "long-documents",
+        "marketing",
+        "compare-sources"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "Marketing, compare two sources.",
+      "task_sha256": "dce20c1a289db235b53678b27c3eb8b6bf2cc4903dd3f8369fd75572fc75e984"
+    },
+    {
+      "id": "dabstep-5",
+      "source": "dabstep",
+      "upstream_id": "dabstep-5",
+      "duration_band": "short",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "data-analysis",
+        "documentation-read",
+        "small-result"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "Easy count, official answer.",
+      "task_sha256": "9c5af4526bc84c51f983e0bcde1d3da3a4d0af8e4130b8c9215de93af6f6680b"
+    },
+    {
+      "id": "dabstep-1305",
+      "source": "dabstep",
+      "upstream_id": "dabstep-1305",
+      "duration_band": "short",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "data-analysis",
+        "fee-rules",
+        "manual-read"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "Fee rules, official answer.",
+      "task_sha256": "467122729a9593d5e8e2b037bb1be9883724f8f415126c741e03071bddc073c2"
+    },
+    {
+      "id": "dabstep-1746",
+      "source": "dabstep",
+      "upstream_id": "dabstep-1746",
+      "duration_band": "short",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "data-analysis",
+        "fee-rules",
+        "join-and-aggregate"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "A year of one merchant's fees, the heaviest DABstep reading.",
+      "task_sha256": "0cdbd5f0dd520bb069918b525f635c2c45f84e29b1a8176bc69d0faf543598bc"
+    },
+    {
+      "id": "dabstep-2565",
+      "source": "dabstep",
+      "upstream_id": "dabstep-2565",
+      "duration_band": "short",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "data-analysis",
+        "fee-rules",
+        "what-if"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "Fee-rule what-if.",
+      "task_sha256": "eb46c8eee888a577c48d6b4525df65a60ed15583eae37cf81041713655c9103e"
+    },
+    {
+      "id": "spreadsheetbench-11842",
+      "source": "spreadsheetbench-verified",
+      "upstream_id": "11842",
+      "duration_band": "short",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "spreadsheet",
+        "multi-sheet",
+        "large-workbook"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "13-sheet workbook, the largest sheet printouts.",
+      "task_sha256": "280261928363015df52b3eeaaed101c567961cd6bda0a7327cb3eaf8758489c9"
+    },
+    {
+      "id": "spreadsheetbench-41-47",
+      "source": "spreadsheetbench-verified",
+      "upstream_id": "41-47",
+      "duration_band": "short",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "spreadsheet",
+        "aggregate",
+        "large-sheet"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "1,500-row summary.",
+      "task_sha256": "d35d6bc4c46d8a131d9a96cee9ae9ee7109e4f0d56c3a95849d7c817d21e617a"
+    },
+    {
+      "id": "spreadsheetbench-23-24",
+      "source": "spreadsheetbench-verified",
+      "upstream_id": "23-24",
+      "duration_band": "short",
+      "duration_band_basis": "Based on agent runtime in the 9 November 2026 pilot.",
+      "tags": [
+        "spreadsheet",
+        "row-edit",
+        "large-sheet"
+      ],
+      "profiles": [
+        "baseline"
+      ],
+      "reason": "Workbook with 1,100 rows.",
+      "task_sha256": "44f2223dcc6c533b58b7e6fc23bf647ea857b365a286ab3de76d52896341c968"
+    }
+  ],
+  "sessions": [],
+  "pilot_manifest": "suites/pilot-noncoding.json",
+  "approved_on": "2026-11-09"
+}

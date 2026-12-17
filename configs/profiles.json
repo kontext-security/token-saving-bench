@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "profiles": {
+    "smoke": {
+      "repetitions": 1,
+      "target_tasks_per_source": 1,
+      "target_sessions": 0,
+      "tickets_per_session": 5,
+      "max_usd_per_task_trial": 0.5,
+      "max_usd_per_session_trial": 2.5,
+      "max_usd_per_ticket_grading": 0.05,
+      "max_infrastructure_usd": 1.0,
+      "max_run_usd": 5.0,
+      "max_task_seconds": 300,
+      "max_session_seconds": 900,
+      "max_run_seconds": 1800,
+      "concurrency": 2
+    },
+    "iterate": {
+      "repetitions": 1,
+      "target_tasks_per_source": 4,
+      "target_sessions": 2,
+      "tickets_per_session": 5,
+      "max_usd_per_task_trial": 0.5,
+      "max_usd_per_session_trial": 2.5,
+      "max_usd_per_ticket_grading": 0.05,
+      "max_infrastructure_usd": 3.0,
+      "max_run_usd": 30.0,
+      "max_task_seconds": 300,
+      "max_session_seconds": 900,
+      "max_run_seconds": 5400,
+      "concurrency": 4
+    },
+    "confirm": {
+      "repetitions": 5,
+      "target_tasks_per_source": 4,
+      "target_sessions": 2,
+      "tickets_per_session": 5,
+      "max_usd_per_task_trial": 0.5,
+      "max_usd_per_session_trial": 2.5,
+      "max_usd_per_ticket_grading": 0.05,
+      "max_infrastructure_usd": 4.0,
+      "max_run_usd": 125.0,
+      "max_task_seconds": 300,
+      "max_session_seconds": 900,
+      "max_run_seconds": 14400,
+      "concurrency": 4
+    },
+    "baseline": {
+      "repetitions": 1,
+      "target_tasks_per_source": 4,
+      "target_sessions": 2,
+      "tickets_per_session": 5,
+      "max_usd_per_task_trial": 20,
+      "max_usd_per_session_trial": 60,
+      "max_usd_per_ticket_grading": 2,
+      "max_infrastructure_usd": 80,
+      "max_run_usd": 1000,
+      "max_task_seconds": 10800,
+      "max_session_seconds": 54000,
+      "max_run_seconds": 86400,
+      "concurrency": 2
+    }
+  }
+}

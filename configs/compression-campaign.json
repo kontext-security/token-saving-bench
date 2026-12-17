@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "campaign": "compression-20261010",
+  "model": "gpt-6.1-sol",
+  "codex_version": "0.162.0",
+  "node_version": "22.20.0",
+  "reasoning": "medium",
+  "repetitions": 5,
+  "trials_per_repetition": 14,
+  "tickets_per_repetition": 22,
+  "suite_sha256": "15c80ff664bbbe853d996c5cc9aa5222724bc9b028a8f2502a4ab30d5ca2c949",
+  "concurrency": 4,
+  "seed": 20261009,
+  "arms": [
+    {
+      "id": "baseline",
+      "type": "stock-codex"
+    },
+    {
+      "id": "caveman-skill",
+      "type": "instructions",
+      "version": "3.2.0",
+      "commit": "e20f07e8152a0c0360f58c09e79d30ac94329991",
+      "integration": "codex-skill",
+      "skill_path": "methods/vendor/caveman/SKILL.md",
+      "skill_sha256": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b"
+    },
+    {
+      "id": "headroom",
+      "type": "api-proxy",
+      "version": "0.40.0",
+      "commit": "855390d6110e0bbb199d9b97025baac16c2f5cf3"
+    },
+    {
+      "id": "parsec",
+      "type": "api-proxy",
+      "version": "0.2.20",
+      "commit": "57d14b82aa85dc7988f912bb74064e6d1614dd45"
+    },
+    {
+      "id": "rtk",
+      "type": "hook-pipe-adapter",
+      "version": "0.51.0",
+      "commit": "e001f773f80b22b7dc4c7a79521b30e35aaef026",
+      "label": "RTK 0.51 pipe hook adapter",
+      "native_hook_full_raw_capture_supported": false,
+      "helper_sha256": "c0d7dbc4a44d9186c15fa244e1febcd443df1575797da49fa9e981d97fa31d8c",
+      "integration": "codex-pre-tool-use",
+      "helper_path": "methods/hook-compression.cjs",
+      "hook_arm": "rtk-pipe",
+      "rtk_path": "tools/rtk-0.51.0",
+      "rtk_sha256": "b947215511bfd8f5f6eb12c6b6d4a9f70b72e9ce37442cfa4df2352b033cd0ea"
+    },
+    {
+      "id": "wrapper-off",
+      "type": "hook-ablation",
+      "integration": "codex-pre-tool-use",
+      "helper_path": "methods/hook-compression.cjs",
+      "helper_sha256": "c0d7dbc4a44d9186c15fa244e1febcd443df1575797da49fa9e981d97fa31d8c",
+      "hook_arm": "off",
+      "version": "1"
+    },
+    {
+      "id": "swe-pruner",
+      "type": "hook-guidance-and-model-pruner",
+      "integration": "codex-hooks",
+      "helper_path": "methods/pruner-hooks.cjs",
+      "helper_sha256": "324f5779c4abc24540c6bfaee83f78599cdd72ee3620f06407430520e41a6449",
+      "hook_arm": "swe-pruner",
+      "version": "1",
+      "label": "SWE-Pruner (agent question): the authors' context-focus-question instructions; shell outputs over 500 characters pruned line by line against the agent's question",
+      "upstream_commit": "96171b5f3ecaf89745cbeb436c8893b57f3400bd",
+      "weights": "ayanami-kitasan/code-pruner@863cee3198c715c9df1faa422a3490e0832bb734",
+      "weights_sha256": "373b77f5262c3298b803303d49ea38949d3e92f08dc3bbb90b03f490413adae9"
+    },
+    {
+      "id": "swe-pruner-task",
+      "type": "hook-model-pruner",
+      "integration": "codex-hooks",
+      "helper_path": "methods/pruner-hooks.cjs",
+      "helper_sha256": "324f5779c4abc24540c6bfaee83f78599cdd72ee3620f06407430520e41a6449",
+      "hook_arm": "swe-pruner-task",
+      "version": "1",
+      "label": "SWE-Pruner (task as question): no instructions; shell outputs over 500 characters pruned line by line against the ticket text",
+      "upstream_commit": "96171b5f3ecaf89745cbeb436c8893b57f3400bd",
+      "weights": "ayanami-kitasan/code-pruner@863cee3198c715c9df1faa422a3490e0832bb734",
+      "weights_sha256": "373b77f5262c3298b803303d49ea38949d3e92f08dc3bbb90b03f490413adae9"
+    }
+  ],
+  "optional_arms": [
+    {
+      "id": "caveman-proxy",
+      "type": "api-proxy",
+      "version": "3.2.0",
+      "commit": "e20f07e8152a0c0360f58c09e79d30ac94329991",
+      "ready": false
+    },
+    {
+      "id": "caveman-proxy-mcp",
+      "type": "api-proxy",
+      "integration": "codex-mcp",
+      "label": "Caveman 3.2.0 proxy plus its caveman_retrieve MCP tool (API proxy + MCP tool)",
+      "version": "3.2.0",
+      "commit": "e20f07e8152a0c0360f58c09e79d30ac94329991",
+      "ready": false
+    }
+  ]
+}

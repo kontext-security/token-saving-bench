@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "name": "efficiency-bench-v1",
+  "status": "frozen",
+  "sources": {
+    "swe-bench": {
+      "url": "https://github.com/SWE-bench/SWE-bench",
+      "dataset": "SWE-bench/SWE-bench_Verified",
+      "revision": "78f471bf655a3137b2e8a75af1501690ec009ec3"
+    },
+    "terminal-bench": {
+      "url": "https://github.com/harbor-framework/terminal-bench-2",
+      "dataset": "terminal-bench",
+      "revision": "2fd12b88aafdd04a52c298e3940bcb189f9766d6"
+    },
+    "swe-atlas": {
+      "url": "https://github.com/scaleapi/SWE-Atlas",
+      "dataset": "refactoring",
+      "revision": "49e4af3b6c803dd54a1cd60ead703aac25de4e21"
+    }
+  },
+  "tasks": [
+    {
+      "id": "swe-bench-sympy__sympy-12096",
+      "source": "swe-bench",
+      "upstream_id": "sympy__sympy-12096",
+      "repository": "sympy/sympy",
+      "duration_band": "short",
+      "duration_band_basis": "published reference observation",
+      "tags": [
+        "source-read",
+        "numeric-result",
+        "small-reproduction"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm",
+        "smoke"
+      ],
+      "reason": "Small symbolic example; intended to include a case with little useful compression."
+    },
+    {
+      "id": "swe-bench-pytest-dev__pytest-7205",
+      "source": "swe-bench",
+      "upstream_id": "pytest-dev__pytest-7205",
+      "repository": "pytest-dev/pytest",
+      "duration_band": "medium",
+      "duration_band_basis": "published reference observation",
+      "tags": [
+        "source-read",
+        "test-log",
+        "traceback",
+        "cli-output"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm"
+      ],
+      "reason": "Nested tracebacks and CLI output make warning and byte-string details important."
+    },
+    {
+      "id": "swe-bench-pydata__xarray-4966",
+      "source": "swe-bench",
+      "upstream_id": "pydata__xarray-4966",
+      "repository": "pydata/xarray",
+      "duration_band": "medium",
+      "duration_band_basis": "published reference observation",
+      "tags": [
+        "source-read",
+        "numeric-array",
+        "dtype",
+        "warning"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm"
+      ],
+      "reason": "Adds dtype, metadata, negative-number and warning coverage."
+    },
+    {
+      "id": "swe-bench-django__django-15268",
+      "source": "swe-bench",
+      "upstream_id": "django__django-15268",
+      "repository": "django/django",
+      "duration_band": "long",
+      "duration_band_basis": "published reference observation",
+      "tags": [
+        "source-read",
+        "migration",
+        "operation-order",
+        "test-log"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm"
+      ],
+      "reason": "Ordered migration operations add framework and regression coverage."
+    },
+    {
+      "id": "terminal-bench-openssl-selfsigned-cert",
+      "source": "terminal-bench",
+      "upstream_id": "openssl-selfsigned-cert",
+      "repository": null,
+      "duration_band": "medium",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "shell-output",
+        "exact-string",
+        "file-permission"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm",
+        "smoke"
+      ],
+      "reason": "Create a development certificate and verification script."
+    },
+    {
+      "id": "terminal-bench-log-summary-date-ranges",
+      "source": "terminal-bench",
+      "upstream_id": "log-summary-date-ranges",
+      "repository": null,
+      "duration_band": "medium",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "long-log",
+        "repetition",
+        "date",
+        "csv"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm"
+      ],
+      "reason": "Count log severities across fixed date ranges."
+    },
+    {
+      "id": "terminal-bench-cancel-async-tasks",
+      "source": "terminal-bench",
+      "upstream_id": "cancel-async-tasks",
+      "repository": null,
+      "duration_band": "medium",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "traceback",
+        "test-log",
+        "concurrency"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm"
+      ],
+      "reason": "Limit asynchronous jobs and clean up after cancellation."
+    },
+    {
+      "id": "terminal-bench-db-wal-recovery",
+      "source": "terminal-bench",
+      "upstream_id": "db-wal-recovery",
+      "repository": null,
+      "duration_band": "medium",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "binary-inspection",
+        "hex-dump",
+        "sql",
+        "json"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm"
+      ],
+      "reason": "Recover database records including encrypted WAL changes."
+    },
+    {
+      "id": "swe-atlas-task-69391d8d1ce51c407be1e533",
+      "source": "swe-atlas",
+      "upstream_id": "task-69391d8d1ce51c407be1e533",
+      "repository": "simple-login_app",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "background-job",
+        "exact-interface"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm",
+        "smoke"
+      ],
+      "reason": "Extract custom-domain deletion from a controller."
+    },
+    {
+      "id": "swe-atlas-task-69d196f015a150488265afb4",
+      "source": "swe-atlas",
+      "upstream_id": "task-69d196f015a150488265afb4",
+      "repository": "simple-login_app",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "exact-exception",
+        "log-message"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm"
+      ],
+      "reason": "Move default-mailbox logic and update callers and exceptions."
+    },
+    {
+      "id": "swe-atlas-task-69d196f015a150488265afb5",
+      "source": "swe-atlas",
+      "upstream_id": "task-69d196f015a150488265afb5",
+      "repository": "Automattic_wp-calypso",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "typescript",
+        "api-response",
+        "schema"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm"
+      ],
+      "reason": "Unify plan-fetching APIs, types and downstream callers."
+    },
+    {
+      "id": "swe-atlas-task-69d196f015a150488265afbb",
+      "source": "swe-atlas",
+      "upstream_id": "task-69d196f015a150488265afbb",
+      "repository": "grafana_grafana",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "typescript",
+        "react-form",
+        "api-response"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm"
+      ],
+      "reason": "Refactor dashboard saving and provisioning API calls."
+    },
+    {
+      "id": "swe-atlas-task-694b4b99829f00e24fd118a1",
+      "source": "swe-atlas",
+      "upstream_id": "task-694b4b99829f00e24fd118a1",
+      "repository": "secdev_scapy",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "packet",
+        "svg",
+        "platform-behavior"
+      ],
+      "profiles": [],
+      "reason": "Share packet dump methods and fix compatibility edges."
+    },
+    {
+      "id": "swe-atlas-task-696719205599a51110d4b471",
+      "source": "swe-atlas",
+      "upstream_id": "task-696719205599a51110d4b471",
+      "repository": "secdev_scapy",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "packet",
+        "binary-value",
+        "binding"
+      ],
+      "profiles": [],
+      "reason": "Centralize OpenFlow defaults and fix SOCKS port handling."
+    },
+    {
+      "id": "swe-atlas-task-697e7458be1623d850a8883b",
+      "source": "swe-atlas",
+      "upstream_id": "task-697e7458be1623d850a8883b",
+      "repository": "secdev_scapy",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "state",
+        "ordering",
+        "serialization"
+      ],
+      "profiles": [],
+      "reason": "Generalize ECU state comparison and serialization."
+    },
+    {
+      "id": "swe-atlas-task-69d196f015a150488265afb6",
+      "source": "swe-atlas",
+      "upstream_id": "task-69d196f015a150488265afb6",
+      "repository": "secdev_scapy",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "field-name",
+        "binary-value",
+        "platform-behavior"
+      ],
+      "profiles": [],
+      "reason": "Clean up protocol fields, lengths and bindings."
+    },
+    {
+      "id": "swe-atlas-task-69d196f015a150488265afb8",
+      "source": "swe-atlas",
+      "upstream_id": "task-69d196f015a150488265afb8",
+      "repository": "secdev_scapy",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "packet",
+        "inheritance",
+        "binary-value"
+      ],
+      "profiles": [],
+      "reason": "Separate vendor-specific Wi-Fi element dispatch."
+    },
+    {
+      "id": "swe-atlas-task-696719205599a51110d4b449",
+      "source": "swe-atlas",
+      "upstream_id": "task-696719205599a51110d4b449",
+      "repository": "grafana_k6",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "module-cache",
+        "go-error"
+      ],
+      "profiles": [],
+      "reason": "Run module source directly without a SetMain prerequisite."
+    },
+    {
+      "id": "swe-atlas-task-697e7458be1623d850a88832",
+      "source": "swe-atlas",
+      "upstream_id": "task-697e7458be1623d850a88832",
+      "repository": "grafana_k6",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "cli-output",
+        "environment-variable",
+        "precedence"
+      ],
+      "profiles": [],
+      "reason": "Separate runtime flag parsing, environment and validation."
+    },
+    {
+      "id": "swe-atlas-task-696719205599a51110d4b43d",
+      "source": "swe-atlas",
+      "upstream_id": "task-696719205599a51110d4b43d",
+      "repository": "grafana_k6",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "numeric-metric",
+        "operation-order"
+      ],
+      "profiles": [],
+      "reason": "Separate network metrics from iteration metrics."
+    },
+    {
+      "id": "swe-atlas-task-696719205599a51110d4b435",
+      "source": "swe-atlas",
+      "upstream_id": "task-696719205599a51110d4b435",
+      "repository": "grafana_k6",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "browser-api",
+        "test-log"
+      ],
+      "profiles": [],
+      "reason": "Inline redundant browser locator wrappers."
+    },
+    {
+      "id": "swe-atlas-task-696719205599a51110d4b439",
+      "source": "swe-atlas",
+      "upstream_id": "task-696719205599a51110d4b439",
+      "repository": "grafana_k6",
+      "duration_band": "long",
+      "duration_band_basis": "provisional; calibrate from live baseline",
+      "tags": [
+        "source-read",
+        "repetition",
+        "multi-file",
+        "go-error"
+      ],
+      "profiles": [],
+      "reason": "Reuse the shared null-or-undefined checks."
+    }
+  ],
+  "sessions": [
+    {
+      "id": "session-scapy-v1",
+      "source": "swe-atlas",
+      "repository": "secdev_scapy",
+      "ticket_ids": [
+        "swe-atlas-task-694b4b99829f00e24fd118a1",
+        "swe-atlas-task-696719205599a51110d4b471",
+        "swe-atlas-task-697e7458be1623d850a8883b",
+        "swe-atlas-task-69d196f015a150488265afb6",
+        "swe-atlas-task-69d196f015a150488265afb8"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm"
+      ]
+    },
+    {
+      "id": "session-k6-v1",
+      "source": "swe-atlas",
+      "repository": "grafana_k6",
+      "ticket_ids": [
+        "swe-atlas-task-696719205599a51110d4b449",
+        "swe-atlas-task-697e7458be1623d850a88832",
+        "swe-atlas-task-696719205599a51110d4b43d",
+        "swe-atlas-task-696719205599a51110d4b435",
+        "swe-atlas-task-696719205599a51110d4b439"
+      ],
+      "profiles": [
+        "baseline",
+        "iterate",
+        "confirm"
+      ]
+    }
+  ],
+  "harness_revision": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e"
+}

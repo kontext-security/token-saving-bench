@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "efficiency-bench"
+version = "0.1.0"
+description = "Measure agent efficiency while preserving task success."
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+efficiency-bench = "efficiency_bench.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["efficiency_bench*"]

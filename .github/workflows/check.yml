@@ -1,0 +1,25 @@
+name: Offline benchmark checks
+
+on: [pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m efficiency_bench check
+      - run: python scripts/check-results.py
+      - run: python -m efficiency_bench plan --suite suites/selection-revised.json --profile iterate --model gpt-6.1-sol --method caveman-skill
+      - run: python -m unittest discover -s tests -v

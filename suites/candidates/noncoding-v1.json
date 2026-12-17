@@ -1,0 +1,734 @@
+{
+  "schema_version": 1,
+  "name": "noncoding-candidates-v1",
+  "status": "for-review",
+  "reviewed_on": "2026-11-09",
+  "purpose": "Candidate document and data tasks for the pilot and final selection.",
+  "harbor": {
+    "url": "https://github.com/harbor-framework/harbor",
+    "revision": "9c7a39b991d7e2205019f6be0598cbd22d84bfc3",
+    "adapters": [
+      "adapters/aa-lcr",
+      "adapters/dabstep",
+      "adapters/spreadsheetbench-verified"
+    ]
+  },
+  "sources": {
+    "aa-lcr": {
+      "dataset": "ArtificialAnalysis/AA-LCR",
+      "url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR",
+      "revision": "9a77ef56b717057ade24ceab4d273712a0b4f19e",
+      "license": "Apache-2.0",
+      "files": {
+        "AA-LCR_Dataset.csv": "aea5198982436fa774f616964bbeb34716de9e94368a123275b9355765c9b73b",
+        "extracted_text/AA-LCR_extracted-text.zip": "5e839249826f6b9bd5324f0d139089c9dc481ccb3f212a6dfad00c51045d9d8a"
+      },
+      "notes": "Harbor excludes question 2 (its answer lists two of three cases) and fixes some ground truths."
+    },
+    "dabstep": {
+      "dataset": "adyen/DABstep",
+      "url": "https://huggingface.co/datasets/adyen/DABstep",
+      "revision": "73c12f6e2b14890830ff10a1a23963653b2cb2a5",
+      "answers_revision": "23e9d015abe116c71d9b9d4c92148ea9ad3d0142",
+      "license": "CC-BY-4.0",
+      "files": {
+        "data/tasks/all.jsonl": "d776385abe09ff89ed3263bd47c90fa0f060680c0d2ef04a83485fa4b6f2512c",
+        "data/tasks/dev.jsonl": "c1da755a6fe9cb538fc84719f51e1db0bff0190a1d6905767ac18c755e66a07b",
+        "data/context/acquirer_countries.csv": "6744cf1962e4b5086342821e627f4557c32f06c3c58e8b0ff3b449dcc634f37f",
+        "data/context/fees.json": "9a833666ae9be5a8e756dd1fe076c72e7c502d64161315ffa8fee9e5bf2599dc",
+        "data/context/manual.md": "bb7f4ca6fdc759af1f480702b3a3b12e17e9293b0d38a1dbfbbc8ffc1e572d2c",
+        "data/context/merchant_category_codes.csv": "83247d79f5ddcdd180e02f184b644f4912731942a2fc58d91f2a06b911d04b41",
+        "data/context/merchant_data.json": "f158e834de27ee8407e99d9c32da690357981d2770958fd302a9bb79ced83581",
+        "data/context/payments-readme.md": "8754b92d0b3127856ff72266ea482995d2a1f6a34d0a12732f7c26f527f2c4a5",
+        "data/context/payments.csv": "5fbb26210a45427d7a6560cfab3a362a08e4067f27cd03695f211a51c47ffc25"
+      },
+      "answer_files": {
+        "task_scores/default/0000.parquet": "ad0959469a9708da43428513f43f93395d660f054b79735625a718c15d82a60f",
+        "task_scores/default/0001.parquet": "21ea09bd509b566a635a6c2b174eb14fcde1c06267767b50bad14098fefd3e90"
+      },
+      "notes": "The default split hides answers; Harbor takes the shortest correct answer among public scored submissions (refs/convert/parquet, pinned here to its commit). Candidates are limited to single-value answers that most correct submissions agree on. Dockerfile context URLs are pinned from main to the dataset commit."
+    },
+    "spreadsheetbench-verified": {
+      "dataset": "spreadsheetbench_verified_400",
+      "repository": "RUCKBReasoning/SpreadsheetBench",
+      "url": "https://github.com/RUCKBReasoning/SpreadsheetBench",
+      "revision": "49b73a94775fb489063f60ca1865e3a650079a79",
+      "license": "CC BY-SA 4.0",
+      "files": {
+        "data/spreadsheetbench_verified_400.tar.gz": "10ef893dd29cb13ab97143ea787e68cdc9574a13873ab9a54e50b31dc03fc949"
+      }
+    }
+  },
+  "candidates": [
+    {
+      "id": "aa-lcr-4",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-4",
+      "dataset_id": "4",
+      "description": "Name the two LLM threats that recur across nine academic papers.",
+      "coverage_tags": [
+        "long-documents",
+        "cross-document",
+        "academic"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 3600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "category": "Academia",
+        "document_set": "ac_hack",
+        "documents": 9,
+        "document_kb": 439,
+        "input_tokens": 113263,
+        "answer_chars": 14
+      },
+      "grading": "Harbor llm_judge.py: official AA-LCR equality prompt, gpt-5-mini at low reasoning; reward 1 for CORRECT.",
+      "task_sha256": "8e1ba63b44e8b1c6e015faaedf53addcd1a631f830770094d1f1241981c9cae2"
+    },
+    {
+      "id": "aa-lcr-21",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-21",
+      "dataset_id": "21",
+      "description": "Equinix's 4Q23 operating margin from six press releases and supplements.",
+      "coverage_tags": [
+        "long-documents",
+        "financial-report",
+        "single-value"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 3600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "category": "Company_Documents",
+        "document_set": "co_dc_press_a",
+        "documents": 6,
+        "document_kb": 350,
+        "input_tokens": 96038,
+        "answer_chars": 3
+      },
+      "grading": "Harbor llm_judge.py: official AA-LCR equality prompt, gpt-5-mini at low reasoning; reward 1 for CORRECT.",
+      "task_sha256": "41b4b9a2797d7b0b0f40a328263ae53c622b04dc009f3167fa4815ddf241524e"
+    },
+    {
+      "id": "aa-lcr-41",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-41",
+      "dataset_id": "41",
+      "description": "Atlassian's second-highest FY2024 revenue quarter across twelve releases.",
+      "coverage_tags": [
+        "long-documents",
+        "many-files",
+        "compare-values"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 3600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "category": "Company_Documents",
+        "document_set": "co_pro_rel_ann",
+        "documents": 12,
+        "document_kb": 350,
+        "input_tokens": 93610,
+        "answer_chars": 2
+      },
+      "grading": "Harbor llm_judge.py: official AA-LCR equality prompt, gpt-5-mini at low reasoning; reward 1 for CORRECT.",
+      "task_sha256": "2be70ec3772823b7efbe591601fa3d2309c699ea4424e739e183e30b8ab615b2"
+    },
+    {
+      "id": "aa-lcr-45",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-45",
+      "dataset_id": "45",
+      "description": "Which earnings call one analyst missed, from six call transcripts.",
+      "coverage_tags": [
+        "long-documents",
+        "transcripts",
+        "presence-check"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 3600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "category": "Company_Documents",
+        "document_set": "co_pro_transcripts_2023",
+        "documents": 6,
+        "document_kb": 430,
+        "input_tokens": 84432,
+        "answer_chars": 18
+      },
+      "grading": "Harbor llm_judge.py: official AA-LCR equality prompt, gpt-5-mini at low reasoning; reward 1 for CORRECT.",
+      "task_sha256": "fad2712f4181c4749ddd68ac568c15d53696bddcd2ed165c989d2aebb6fe0107"
+    },
+    {
+      "id": "aa-lcr-72",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-72",
+      "dataset_id": "72",
+      "description": "List the organisations whose submissions name section 133BXF, among 24 submissions.",
+      "coverage_tags": [
+        "long-documents",
+        "needle-in-many-files",
+        "list-answer"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 3600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "category": "Government_Consultations",
+        "document_set": "gc_bnpl",
+        "documents": 24,
+        "document_kb": 537,
+        "input_tokens": 114559,
+        "answer_chars": 231
+      },
+      "grading": "Harbor llm_judge.py: official AA-LCR equality prompt, gpt-5-mini at low reasoning; reward 1 for CORRECT.",
+      "task_sha256": "fce2d82fef15d54e9f83afd28ab17c28321c73597b91df0eba6d42d769659308"
+    },
+    {
+      "id": "aa-lcr-74",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-74",
+      "dataset_id": "74",
+      "description": "List the lenders offering advances up to $2000, from 22 consultation submissions.",
+      "coverage_tags": [
+        "long-documents",
+        "many-files",
+        "list-answer"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 3600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "category": "Government_Consultations",
+        "document_set": "gc_screen",
+        "documents": 22,
+        "document_kb": 483,
+        "input_tokens": 100490,
+        "answer_chars": 27
+      },
+      "grading": "Harbor llm_judge.py: official AA-LCR equality prompt, gpt-5-mini at low reasoning; reward 1 for CORRECT.",
+      "task_sha256": "92860df57d5b3b0f9e132a4041f9a4f171e9401fda7fd573d86dee67ba8f1017"
+    },
+    {
+      "id": "aa-lcr-81",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-81",
+      "dataset_id": "81",
+      "description": "EU AI Act compliance date for a high-risk system placed on the market in June 2025.",
+      "coverage_tags": [
+        "long-documents",
+        "legal",
+        "timeline-reasoning"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 3600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "category": "Legal",
+        "document_set": "legal_eu_ai",
+        "documents": 8,
+        "document_kb": 503,
+        "input_tokens": 109091,
+        "answer_chars": 18
+      },
+      "grading": "Harbor llm_judge.py: official AA-LCR equality prompt, gpt-5-mini at low reasoning; reward 1 for CORRECT.",
+      "task_sha256": "22047eb9279984801558d1c3dd3f5ef979e9f6aecefbcfab62a8938591b6eb1d"
+    },
+    {
+      "id": "aa-lcr-83",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-83",
+      "dataset_id": "83",
+      "description": "Count the amendments to California SB 1047 after 7 February 2024 across twelve bill documents.",
+      "coverage_tags": [
+        "long-documents",
+        "legal",
+        "counting"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 3600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "category": "Legal",
+        "document_set": "legal_sb1047",
+        "documents": 12,
+        "document_kb": 506,
+        "input_tokens": 106796,
+        "answer_chars": 2
+      },
+      "grading": "Harbor llm_judge.py: official AA-LCR equality prompt, gpt-5-mini at low reasoning; reward 1 for CORRECT.",
+      "task_sha256": "06ae2b9933859f2a0035f2fca74cbbaebbf4336caf1c6bbdb6ba0469ad347635"
+    },
+    {
+      "id": "aa-lcr-88",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-88",
+      "dataset_id": "88",
+      "description": "Estimate the Australian AI companies founded before 2013 from four industry reports.",
+      "coverage_tags": [
+        "long-documents",
+        "industry-report",
+        "numeric-estimate"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 3600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "category": "Industry_Reports",
+        "document_set": "ind_ai",
+        "documents": 4,
+        "document_kb": 483,
+        "input_tokens": 106087,
+        "answer_chars": 14
+      },
+      "grading": "Harbor llm_judge.py: official AA-LCR equality prompt, gpt-5-mini at low reasoning; reward 1 for CORRECT.",
+      "task_sha256": "1ef099a30ad96a978c8640c42d27a8cdd344ecbb65f5a547ddc4e940d160032e"
+    },
+    {
+      "id": "aa-lcr-95",
+      "source": "aa-lcr",
+      "upstream_id": "aa-lcr-95",
+      "dataset_id": "95",
+      "description": "The larger of two estimates of marketers using AI for content in 2023.",
+      "coverage_tags": [
+        "long-documents",
+        "marketing",
+        "compare-sources"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 3600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "category": "Marketing",
+        "document_set": "mkt_mkt",
+        "documents": 9,
+        "document_kb": 445,
+        "input_tokens": 110550,
+        "answer_chars": 4
+      },
+      "grading": "Harbor llm_judge.py: official AA-LCR equality prompt, gpt-5-mini at low reasoning; reward 1 for CORRECT.",
+      "task_sha256": "dce20c1a289db235b53678b27c3eb8b6bf2cc4903dd3f8369fd75572fc75e984"
+    },
+    {
+      "id": "dabstep-5",
+      "source": "dabstep",
+      "upstream_id": "dabstep-5",
+      "dataset_id": "5",
+      "description": "Issuing country with the most transactions (official dev answer).",
+      "coverage_tags": [
+        "data-analysis",
+        "documentation-read",
+        "small-result"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 1800.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "ghcr.io/laude-institute/t-bench/ubuntu-24-04:20250624",
+        "cpus": 1,
+        "memory": "4G"
+      },
+      "facts": {
+        "level": "easy",
+        "scored_submissions": 2295,
+        "correct_submissions": 1659,
+        "distinct_correct_answers": 12,
+        "agreeing_with_answer": 1621
+      },
+      "grading": "Harbor scorer.py (DABstep's fuzzy numeric/list/string match) against the answer Harbor recovers from scored submissions (equal to the official dev answer).",
+      "task_sha256": "9c5af4526bc84c51f983e0bcde1d3da3a4d0af8e4130b8c9215de93af6f6680b"
+    },
+    {
+      "id": "dabstep-1305",
+      "source": "dabstep",
+      "upstream_id": "dabstep-1305",
+      "dataset_id": "1305",
+      "description": "Average fee for one account type, MCC and card scheme (official dev answer).",
+      "coverage_tags": [
+        "data-analysis",
+        "fee-rules",
+        "manual-read"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 1800.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "ghcr.io/laude-institute/t-bench/ubuntu-24-04:20250624",
+        "cpus": 1,
+        "memory": "4G"
+      },
+      "facts": {
+        "level": "hard",
+        "scored_submissions": 2295,
+        "correct_submissions": 794,
+        "distinct_correct_answers": 6,
+        "agreeing_with_answer": 776
+      },
+      "grading": "Harbor scorer.py (DABstep's fuzzy numeric/list/string match) against the answer Harbor recovers from scored submissions (equal to the official dev answer).",
+      "task_sha256": "467122729a9593d5e8e2b037bb1be9883724f8f415126c741e03071bddc073c2"
+    },
+    {
+      "id": "dabstep-1443",
+      "source": "dabstep",
+      "upstream_id": "dabstep-1443",
+      "dataset_id": "1443",
+      "description": "Most expensive authorization characteristics indicator for a 1 EUR credit transaction.",
+      "coverage_tags": [
+        "data-analysis",
+        "fee-rules",
+        "manual-read"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 1800.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "ghcr.io/laude-institute/t-bench/ubuntu-24-04:20250624",
+        "cpus": 1,
+        "memory": "4G"
+      },
+      "facts": {
+        "level": "hard",
+        "scored_submissions": 2295,
+        "correct_submissions": 881,
+        "distinct_correct_answers": 10,
+        "agreeing_with_answer": 847
+      },
+      "grading": "Harbor scorer.py (DABstep's fuzzy numeric/list/string match) against the answer Harbor recovers from scored submissions.",
+      "task_sha256": "92c71e9f87faaff9d44d07efa90cbccb08ba0856d5fefb4c6fd36a61607fcd21"
+    },
+    {
+      "id": "dabstep-1711",
+      "source": "dabstep",
+      "upstream_id": "dabstep-1711",
+      "dataset_id": "1711",
+      "description": "One merchant's total fees on one day of 2023.",
+      "coverage_tags": [
+        "data-analysis",
+        "fee-rules",
+        "join-and-aggregate"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 1800.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "ghcr.io/laude-institute/t-bench/ubuntu-24-04:20250624",
+        "cpus": 1,
+        "memory": "4G"
+      },
+      "facts": {
+        "level": "hard",
+        "scored_submissions": 2295,
+        "correct_submissions": 236,
+        "distinct_correct_answers": 1,
+        "agreeing_with_answer": 236
+      },
+      "grading": "Harbor scorer.py (DABstep's fuzzy numeric/list/string match) against the answer Harbor recovers from scored submissions.",
+      "task_sha256": "ef107b17de6920156aa62e8b0b70dc5caadd7e5602f7e980ade673abda0a0460"
+    },
+    {
+      "id": "dabstep-1746",
+      "source": "dabstep",
+      "upstream_id": "dabstep-1746",
+      "dataset_id": "1746",
+      "description": "One merchant's total fees for 2023.",
+      "coverage_tags": [
+        "data-analysis",
+        "fee-rules",
+        "join-and-aggregate"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 1800.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "ghcr.io/laude-institute/t-bench/ubuntu-24-04:20250624",
+        "cpus": 1,
+        "memory": "4G"
+      },
+      "facts": {
+        "level": "hard",
+        "scored_submissions": 2295,
+        "correct_submissions": 189,
+        "distinct_correct_answers": 3,
+        "agreeing_with_answer": 184
+      },
+      "grading": "Harbor scorer.py (DABstep's fuzzy numeric/list/string match) against the answer Harbor recovers from scored submissions.",
+      "task_sha256": "0cdbd5f0dd520bb069918b525f635c2c45f84e29b1a8176bc69d0faf543598bc"
+    },
+    {
+      "id": "dabstep-2565",
+      "source": "dabstep",
+      "upstream_id": "dabstep-2565",
+      "dataset_id": "2565",
+      "description": "Which merchants a fee rule would affect if limited to one account type.",
+      "coverage_tags": [
+        "data-analysis",
+        "fee-rules",
+        "what-if"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 1800.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "ghcr.io/laude-institute/t-bench/ubuntu-24-04:20250624",
+        "cpus": 1,
+        "memory": "4G"
+      },
+      "facts": {
+        "level": "hard",
+        "scored_submissions": 2295,
+        "correct_submissions": 522,
+        "distinct_correct_answers": 3,
+        "agreeing_with_answer": 519
+      },
+      "grading": "Harbor scorer.py (DABstep's fuzzy numeric/list/string match) against the answer Harbor recovers from scored submissions.",
+      "task_sha256": "eb46c8eee888a577c48d6b4525df65a60ed15583eae37cf81041713655c9103e"
+    },
+    {
+      "id": "spreadsheetbench-11842",
+      "source": "spreadsheetbench-verified",
+      "upstream_id": "11842",
+      "dataset_id": "11842",
+      "description": "Full-year attendance per person from twelve monthly sheets (COUNTIFS).",
+      "coverage_tags": [
+        "spreadsheet",
+        "multi-sheet",
+        "large-workbook"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "instruction_type": "Cell-Level Manipulation",
+        "sheets": 13,
+        "cells": 24784,
+        "workbook_kb": 140,
+        "answer_position": "'Total'!O5:Z12"
+      },
+      "grading": "Harbor evaluate.py: LibreOffice recalculation, then cell-by-cell comparison in the answer range; reward 1 only if all match.",
+      "task_sha256": "280261928363015df52b3eeaaed101c567961cd6bda0a7327cb3eaf8758489c9"
+    },
+    {
+      "id": "spreadsheetbench-41-47",
+      "source": "spreadsheetbench-verified",
+      "upstream_id": "41-47",
+      "dataset_id": "41-47",
+      "description": "Summarise 1,500 rows by account type on one tab.",
+      "coverage_tags": [
+        "spreadsheet",
+        "aggregate",
+        "large-sheet"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "instruction_type": "Sheet-Level Manipulation",
+        "sheets": 4,
+        "cells": 31463,
+        "workbook_kb": 99,
+        "answer_position": "OUT CAS'!A2:C1529,'OUT CAS'!E2"
+      },
+      "grading": "Harbor evaluate.py: LibreOffice recalculation, then cell-by-cell comparison in the answer range; reward 1 only if all match.",
+      "task_sha256": "d35d6bc4c46d8a131d9a96cee9ae9ee7109e4f0d56c3a95849d7c817d21e617a"
+    },
+    {
+      "id": "spreadsheetbench-23-24",
+      "source": "spreadsheetbench-verified",
+      "upstream_id": "23-24",
+      "dataset_id": "23-24",
+      "description": "Delete a word and its details across 1,100 rows.",
+      "coverage_tags": [
+        "spreadsheet",
+        "row-edit",
+        "large-sheet"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "instruction_type": "Sheet-Level Manipulation",
+        "sheets": 1,
+        "cells": 33363,
+        "workbook_kb": 94,
+        "answer_position": "A1:E1102"
+      },
+      "grading": "Harbor evaluate.py: LibreOffice recalculation, then cell-by-cell comparison in the answer range; reward 1 only if all match.",
+      "task_sha256": "44f2223dcc6c533b58b7e6fc23bf647ea857b365a286ab3de76d52896341c968"
+    },
+    {
+      "id": "spreadsheetbench-46121",
+      "source": "spreadsheetbench-verified",
+      "upstream_id": "46121",
+      "dataset_id": "46121",
+      "description": "Monthly spend totals from a transactions sheet into a summary sheet.",
+      "coverage_tags": [
+        "spreadsheet",
+        "date-aggregate",
+        "multi-sheet"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "instruction_type": "Cell-Level Manipulation",
+        "sheets": 2,
+        "cells": 42680,
+        "workbook_kb": 21,
+        "answer_position": "'2022'!B5:M8"
+      },
+      "grading": "Harbor evaluate.py: LibreOffice recalculation, then cell-by-cell comparison in the answer range; reward 1 only if all match.",
+      "task_sha256": "f825b1791b55b411346487da2a968af774186ebeb589fa7648a4c406c232e4cb"
+    },
+    {
+      "id": "spreadsheetbench-13284",
+      "source": "spreadsheetbench-verified",
+      "upstream_id": "13284",
+      "dataset_id": "13284",
+      "description": "Look up values from a second sheet into one column.",
+      "coverage_tags": [
+        "spreadsheet",
+        "lookup",
+        "small-sheet"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "instruction_type": "Cell-Level Manipulation",
+        "sheets": 2,
+        "cells": 338,
+        "workbook_kb": 18,
+        "answer_position": "'Base'!E2:E26"
+      },
+      "grading": "Harbor evaluate.py: LibreOffice recalculation, then cell-by-cell comparison in the answer range; reward 1 only if all match.",
+      "task_sha256": "a489ccae01cd3375033f30dce4f35dd4a4ee1d9613383d30047b1de6fb45fa3f"
+    },
+    {
+      "id": "spreadsheetbench-12307",
+      "source": "spreadsheetbench-verified",
+      "upstream_id": "12307",
+      "dataset_id": "12307",
+      "description": "Count the countries each company operates in.",
+      "coverage_tags": [
+        "spreadsheet",
+        "count",
+        "small-sheet"
+      ],
+      "upstream_limits": {
+        "agent_timeout_sec": 600.0,
+        "verifier_timeout_sec": 600.0
+      },
+      "upstream_environment": {
+        "base_image": "python:3.11-slim",
+        "cpus": 1,
+        "memory": 4096
+      },
+      "facts": {
+        "instruction_type": "Cell-Level Manipulation",
+        "sheets": 1,
+        "cells": 117,
+        "workbook_kb": 8,
+        "answer_position": "I12:I13"
+      },
+      "grading": "Harbor evaluate.py: LibreOffice recalculation, then cell-by-cell comparison in the answer range; reward 1 only if all match.",
+      "task_sha256": "7e2e4c8b9b5f1015973b053d1d48cbe0b310c405bc9d4efb96871d779f4dfea9"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+group,agent,model,mode,tool,change_pct,ci95_low_pct,ci95_high_pct,solved,attempts,stock_cost_usd,note
+primary,Claude Code,Opus 5.5,continuous,Stock agent,,,,90,110,,
+primary,Claude Code,Opus 5.5,continuous,Caveman,+6.9,-0.8,+17.2,84,110,,
+primary,Claude Code,Opus 5.5,continuous,RTK,+3.7,-0.2,+7.8,83,110,,
+primary,Claude Code,Opus 5.5,continuous,Headroom,+7.7,+1.2,+10.6,92,110,,
+primary,Claude Code,Opus 5.5,continuous,SWE-Pruner,+2.2,-8.4,+16.1,88,110,,
+primary,Claude Code,Opus 5.5,continuous,Parsec,+8.4,+4.2,+12.4,87,110,,"CPU scorer, no plugin"
+primary,Codex,GPT-6.1 Sol,continuous,Stock agent,,,,75,110,,
+primary,Codex,GPT-6.1 Sol,continuous,Caveman,+9.3,-4.0,+22.1,76,110,,
+primary,Codex,GPT-6.1 Sol,continuous,RTK,-2.4,-11.1,+6.2,75,110,,
+primary,Codex,GPT-6.1 Sol,continuous,Headroom,-6.1,-17.5,+4.4,72,110,,
+primary,Codex,GPT-6.1 Sol,continuous,SWE-Pruner,+6.7,-7.1,+21.2,71,110,,
+primary,Codex,GPT-6.1 Sol,continuous,Parsec,+19.0,-0.6,+40.1,78,110,,"CPU scorer, no plugin"
+primary,Claude Code,Opus 5.5,long_with_breaks,Stock agent,,,,34,50,,
+primary,Claude Code,Opus 5.5,long_with_breaks,Caveman,+14.1,+0.7,+28.2,34,50,,
+primary,Claude Code,Opus 5.5,long_with_breaks,RTK,+8.9,-1.0,+20.6,30,50,,
+primary,Claude Code,Opus 5.5,long_with_breaks,Headroom,+4.9,-4.6,+15.1,31,50,,
+primary,Claude Code,Opus 5.5,long_with_breaks,SWE-Pruner,-0.7,-7.6,+7.7,35,50,,
+primary,Claude Code,Opus 5.5,long_with_breaks,Parsec,+7.2,-6.1,+23.2,31,50,,"CPU scorer, no plugin"
+primary,Codex,GPT-6.1 Sol,long_with_breaks,Stock agent,,,,26,50,,
+primary,Codex,GPT-6.1 Sol,long_with_breaks,Caveman,+8.4,-2.2,+19.2,27,50,,
+primary,Codex,GPT-6.1 Sol,long_with_breaks,RTK,-7.0,-13.7,+0.3,28,50,,
+primary,Codex,GPT-6.1 Sol,long_with_breaks,Headroom,-3.3,-10.0,+3.8,25,50,,
+primary,Codex,GPT-6.1 Sol,long_with_breaks,SWE-Pruner,+12.0,+2.2,+22.7,27,50,,
+primary,Codex,GPT-6.1 Sol,long_with_breaks,Parsec,+22.2,+6.5,+41.4,26,50,,"CPU scorer, no plugin"
+secondary,Codex,GPT-6 Astra,continuous,Stock agent,,,,72,110,,
+secondary,Codex,GPT-6 Astra,continuous,Caveman,+7.2,+5.6,+11.5,70,110,,
+secondary,Codex,GPT-6 Astra,continuous,RTK,-4.6,-11.9,+1.9,73,110,,
+secondary,Codex,GPT-6 Astra,continuous,Headroom,-2.5,-11.9,+7.1,69,110,,
+secondary,Codex,GPT-6 Astra,continuous,Parsec,+12.5,+1.3,+38.4,77,110,,"CPU scorer, no plugin"
+documents_and_data,Codex,GPT-6.1 Sol,single_task,Stock agent,,,,64,70,18.92,
+documents_and_data,Codex,GPT-6.1 Sol,single_task,RTK,-10.2,,,66,70,,
+documents_and_data,Codex,GPT-6.1 Sol,single_task,Headroom,-14.1,,,65,70,,
+documents_and_data,Codex,GPT-6.1 Sol,single_task,Caveman,+1.9,,,65,70,,
+documents_and_data,Codex,GPT-6.1 Sol,single_task,Parsec,+6.3,,,63,70,,"Scorer timeouts, exclude from tool comparisons"
+documents_and_data,Claude Code,Opus 5.5,single_task,Stock agent,,,,60,70,6.74,
+documents_and_data,Claude Code,Opus 5.5,single_task,RTK,+2.7,,,58,70,,
+documents_and_data,Claude Code,Opus 5.5,single_task,Headroom,+1.7,,,60,70,,
+documents_and_data,Claude Code,Opus 5.5,single_task,Caveman,+11.3,,,61,70,,
+documents_and_data,Claude Code,Opus 5.5,single_task,Parsec,+2.1,,,57,70,,"Scorer timeouts, exclude from tool comparisons"

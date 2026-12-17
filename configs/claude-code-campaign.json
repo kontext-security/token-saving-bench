@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "campaign": "claude-code-20261013",
+  "harness": "claude-code",
+  "claude_code_version": "2.1.296",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "helper_models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "repetitions": 5,
+  "trials_per_repetition": 14,
+  "tickets_per_repetition": 22,
+  "suite": "suites/selection-revised.json",
+  "judge": "gemini-3.8-flash at MEDIUM thinking, as in the revised Codex baseline",
+  "arms": [
+    {
+      "id": "baseline",
+      "type": "stock-claude-code",
+      "label": "Stock Claude Code, no method"
+    },
+    {
+      "id": "wrapper-off",
+      "type": "hook-ablation",
+      "label": "PostToolUse hook that changes nothing (noise and plumbing control)"
+    },
+    {
+      "id": "rtk",
+      "type": "hook-command-rewrite",
+      "label": "RTK command rewriting hook"
+    },
+    {
+      "id": "caveman-skill",
+      "type": "instructions",
+      "label": "Caveman skill"
+    },
+    {
+      "id": "headroom",
+      "type": "api-proxy",
+      "label": "Headroom API proxy"
+    },
+    {
+      "id": "parsec",
+      "type": "api-proxy",
+      "label": "Parsec API proxy (if it supports the Anthropic API)"
+    },
+    {
+      "id": "swe-pruner",
+      "type": "hook-guidance-and-model-pruner",
+      "label": "SWE-Pruner (agent question): the authors' context-focus-question instructions at SessionStart; Bash stdout over 500 characters pruned line by line against the question by code-pruner 0.6B"
+    }
+  ]
+}

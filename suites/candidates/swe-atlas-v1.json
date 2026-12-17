@@ -1,0 +1,1297 @@
+{
+  "schema_version": 1,
+  "name": "swe-atlas-first-phase-candidates-v1",
+  "status": "for-review",
+  "reviewed_on": "2026-10-08",
+  "source": {
+    "repository": "https://github.com/scaleapi/SWE-Atlas",
+    "revision": "49e4af3b6c803dd54a1cd60ead703aac25de4e21",
+    "subset": "data/rf",
+    "task_count_at_revision": 70
+  },
+  "purpose": "Four isolated candidates across three repositories plus two optional five-ticket groups. Not a frozen execution workload.",
+  "measurement_status": "No local model, judge or oracle runs. Agent durations, token counts, success rates and costs are unknown. Author difficulty and patch size are scope clues only.",
+  "candidates": [
+    {
+      "upstream_id": "task-69391d8d1ce51c407be1e533",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "simple-login_app",
+      "language": "Python",
+      "candidate_role": "isolated",
+      "description": "Extract custom-domain deletion from a controller.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-69391d8d1ce51c407be1e533",
+      "coverage_tags": [
+        "source-read",
+        "background-job",
+        "exact-interface"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "easy",
+      "author_initial_complexity": "Trivial",
+      "reference_patch_file_count": 2,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "38d377acb316e0ead04b475c90620cc27534440d",
+        "workspace": "/code",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_simple-login_app_69391d8d1ce51c407be1e533_1.0@sha256:312f4320950e218babc8cab47a2c3617582d3c0fcc44859e1e95536539a712f5",
+        "derived_environment_sha256": "9ba42c45b287ddc1d5aa5269358700175cf5db818ab9d9f04d1f7824c6bb3265"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 4,
+        "rubric_count": 11,
+        "mandatory_rubric_count": 10,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "6ea911c0e2ec1cda8fec7f074dec3f257fba3412d405a604f455d7be968d6419",
+        "task.toml": "fd6af692ad9575990b453eb56e114ab39709222615c4cba80ed4f308657017eb",
+        "environment/Dockerfile": "9ba42c45b287ddc1d5aa5269358700175cf5db818ab9d9f04d1f7824c6bb3265",
+        "tests/config.json": "95c25008a6320ea6e32d2ea965013f4713383249a5ce81afde742a4eaca6b811",
+        "tests/test.sh": "e724b50484c084aea3493387a228a1695976f103996dd8491fd24a7620dd00ca",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "b363f364060af740d45ce7bbfa1d60f34fe0c27f928ea7af1c07a034db78ec75",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "90e1de5be96605e8b76699d557b1898dcc932d8cdcb195ad40e8fcc5e99fac29",
+        "tests/relevant_test_names.json": "aaca02c1d57a7fcfb921f7ff2bb4e2cdd966b661d10f32858b525cbab0bb6e90",
+        "tests/relevant_file_names.json": "d20ee85bd7d5a6aa0ba3f3c2c62d70590331b6a4f8a7a465bc87dc1bba5c1d52",
+        "solution/solve.sh": "0c6b583bf10107a7839d5a3666bf0d053235aec939f815e492873ab0fa406943",
+        "solution/gold.patch": "33bebed962df63cf7e9db1635cd5e9e671b9bad7e02d70d1d6ae0d96455c0fe3"
+      }
+    },
+    {
+      "upstream_id": "task-69d196f015a150488265afb4",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "simple-login_app",
+      "language": "Python",
+      "candidate_role": "isolated",
+      "description": "Move default-mailbox logic and update callers and exceptions.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-69d196f015a150488265afb4",
+      "coverage_tags": [
+        "source-read",
+        "exact-exception",
+        "log-message"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "medium",
+      "author_initial_complexity": "Mid",
+      "reference_patch_file_count": 3,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "6faec9ba4dd84afa69148a6de84b344ec6e7e6e4",
+        "workspace": "/code",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_simple-login_app_69d196f015a150488265afb4_1.0@sha256:53f45d381bd1e5c5a006fa0da484f297a7b6202a839a060a38bb053ab45082b1",
+        "derived_environment_sha256": "789d4c77b47b247ec8ad00e294820f806325819fee988f2fbba7e9a3c3160002"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 12,
+        "rubric_count": 16,
+        "mandatory_rubric_count": 15,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "2d8d8c061c7c1cecfafafa7da7fc67e402b82e0df54623bf2498090f78a2788f",
+        "task.toml": "73eb4bd830f530355da43c29d1e6d35d1bcf4cb439f2332227dc5f336ec24f31",
+        "environment/Dockerfile": "789d4c77b47b247ec8ad00e294820f806325819fee988f2fbba7e9a3c3160002",
+        "tests/config.json": "cc88a24bbbb331632cf2a21feffd3d1fa4fe1f18cd2c7d65281e6870f853c4af",
+        "tests/test.sh": "e724b50484c084aea3493387a228a1695976f103996dd8491fd24a7620dd00ca",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "b363f364060af740d45ce7bbfa1d60f34fe0c27f928ea7af1c07a034db78ec75",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "0c4051ae15744d7b032003df3e0325eb5f6c4a6cb94b44e92dd447e9a0d72647",
+        "tests/relevant_test_names.json": "1c4dec82d820c7c1633701f6027b9225f25e975197992d90bff9dd1cb6556f20",
+        "tests/relevant_file_names.json": "e349b13ec58dd5ef9c30a4ed9aad120a7323fb6ee91af34bb18c5ea2d3f07f13",
+        "solution/solve.sh": "0c6b583bf10107a7839d5a3666bf0d053235aec939f815e492873ab0fa406943",
+        "solution/gold.patch": "db560a351de97da20911f488f192beeb2256f66cb69efe98fd048b790dc8abdd"
+      }
+    },
+    {
+      "upstream_id": "task-69d196f015a150488265afb5",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "Automattic_wp-calypso",
+      "language": "TypeScript",
+      "candidate_role": "isolated",
+      "description": "Unify plan-fetching APIs, types and downstream callers.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-69d196f015a150488265afb5",
+      "coverage_tags": [
+        "source-read",
+        "typescript",
+        "api-response",
+        "schema"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "medium",
+      "author_initial_complexity": "Mid",
+      "reference_patch_file_count": 8,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "0f94bf1c7e1084e375c22fd9e4f2ca3a8b54025c",
+        "workspace": "/workspace",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_Automattic_wp-calypso_69d196f015a150488265afb5_1.0@sha256:abdadd7d11fa16b46632234829f3af0c33cb9d447de41d3c6b40b88d6d7aefb9",
+        "derived_environment_sha256": "a1212a4b1fe0936eed15d1dae4216c84b2f2ecb74cd8006653fe881ca9440aac"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 38,
+        "rubric_count": 20,
+        "mandatory_rubric_count": 20,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results.",
+        "Frontend dependency installation and tests need their own setup-time measurement."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "5b3a3e2132e265410d5861630f382af6a299288b11b1967b94d303cc27c312a7",
+        "task.toml": "798b434b4047bd0d237195db6c19326158cd3aa9383aacbee432fb1b07a3d7db",
+        "environment/Dockerfile": "a1212a4b1fe0936eed15d1dae4216c84b2f2ecb74cd8006653fe881ca9440aac",
+        "tests/config.json": "b4c7081e4c120d570d1375f5dcac0fa82d0dc8ea370bd11b7dc89592e9c02b78",
+        "tests/test.sh": "232790f2632d00cfdb8e01325f4e0fd767ac724ccf813f242047fc8e29bc8fb9",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "907073fffd5ec945463d84429c64d82b59016019c569f879fecca123f612a2ea",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "5686491a87839be53c9c2a10eb2974db024e3b359050f6b4e5b55bdae8074e36",
+        "tests/relevant_test_names.json": "b8682f7436c3bc0dc1020eaa9d7d6a954d261796c136c74726592c54d950d58c",
+        "tests/relevant_file_names.json": "a44756c9e593b7af0659067956ccbef768170a8d379b179b24d3698a45c0662f",
+        "solution/solve.sh": "9b2eee720052c8aae041cc84ed4c2eaf8aa2ff36cffd5b59be9da71ec7567e18",
+        "solution/gold.patch": "fa2767a0a13b9c845756852b251b73f36544925cb52895a9e630589336896eae"
+      }
+    },
+    {
+      "upstream_id": "task-69d196f015a150488265afbb",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "grafana_grafana",
+      "language": "TypeScript",
+      "candidate_role": "isolated",
+      "description": "Refactor dashboard saving and provisioning API calls.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-69d196f015a150488265afbb",
+      "coverage_tags": [
+        "source-read",
+        "typescript",
+        "react-form",
+        "api-response"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "medium",
+      "author_initial_complexity": "Mid",
+      "reference_patch_file_count": 6,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "d4c5171f4a5b379abc9968f82b90c94b4ffc5c96",
+        "workspace": "/grafana",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_grafana_grafana_69d196f015a150488265afbb_1.0@sha256:9d360d500aae041352d7aaa4af628c2d8b3e2ad07ca49533166f0964023c40ab",
+        "derived_environment_sha256": "65036b9851468a29a045d513cd2a58c6d1ad4814410971fcaa262845757c30e7"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 32,
+        "rubric_count": 20,
+        "mandatory_rubric_count": 19,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results.",
+        "Frontend dependency installation and tests need their own setup-time measurement."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "272b1a0c9d98fcf066e0aa159969ef7acd50a6e3e06f59cd4ebf148e96789f72",
+        "task.toml": "ebca714e6c82040b57e555fa0cf20a13de1b32b564260cd5423d7c446442f3e0",
+        "environment/Dockerfile": "65036b9851468a29a045d513cd2a58c6d1ad4814410971fcaa262845757c30e7",
+        "tests/config.json": "e9430dd88591b7f32352e2b6b1db4747143ded3b8ed23859836785685d85c0e5",
+        "tests/test.sh": "b768b4c0d9868e65b6b6beb3961b102a11f580888bd5a6884717ae507c5dc5c0",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "7421e1553cfc954614cf9c9fd40d33232974bd032fe4c2552dcb71fbb2cb901f",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "5f99818a232bd0737c5f8ae739fc8c040c4af70fac34bd94d5e18afe8b099869",
+        "tests/relevant_test_names.json": "220d9a8700501479df746fe960f892282edcb2cdf706c1cab00fda2143b5df51",
+        "tests/relevant_file_names.json": "77bc760f7c4a7fe6c82f6e4f31a49fb7a9348600659c9404f46459a7d3e2a322",
+        "solution/solve.sh": "91eb2a3afadcd9f81dd52d6e94fe722deb875dbc88cc9552b1c8899f004275c2",
+        "solution/gold.patch": "48e4c99598fce2c5369592e4e6e217aad39bf7ff7904b812c2f86304a607e158"
+      }
+    },
+    {
+      "upstream_id": "task-694b4b99829f00e24fd118a1",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "secdev_scapy",
+      "language": "Python",
+      "candidate_role": "session-scapy",
+      "description": "Share packet dump methods and fix compatibility edges.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-694b4b99829f00e24fd118a1",
+      "coverage_tags": [
+        "source-read",
+        "packet",
+        "svg",
+        "platform-behavior"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "medium",
+      "author_initial_complexity": "Mid",
+      "reference_patch_file_count": 5,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "12cf3fcea69215eb32537d1005d2c9acf96ef16c",
+        "workspace": "/app",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_secdev_scapy_694b4b99829f00e24fd118a1_1.0@sha256:63f1a9702fc2eb7ea14c3396b9ee8b51c3b039cb2fe31f6c806c76b7ed15a91f",
+        "derived_environment_sha256": "8b31e2871ff4df5ebfd9124e10c1884aefa80cdbb02910903a3d67de57e496c2"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 38,
+        "rubric_count": 12,
+        "mandatory_rubric_count": 11,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "03fd5bd5cca5d221c9949daa57dd960109d976692d425b371d5cc11776247b5e",
+        "task.toml": "7024f4177510492ddd0f59ead0f1257235f605d72f33ff4bd93f148c6efeca5e",
+        "environment/Dockerfile": "8b31e2871ff4df5ebfd9124e10c1884aefa80cdbb02910903a3d67de57e496c2",
+        "tests/config.json": "91e5f1a7f044b29cb632845aea3a5247e88ce4f55b7c881f3f6fc5e93acafb5d",
+        "tests/test.sh": "c4e5f03a00d6b0df8ecfa7a778f09ea88e52e15bb2eb5845e0eec78622dfd618",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "5c89b19e560688fede81f8ec4eaf16d09d5cdb6c3d43ed4406ebdd522f5705b9",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "8f317dae794b55196ef37b55842da2f1654b0fde3ed3c38820792bcf6703797e",
+        "tests/relevant_test_names.json": "936386c091e7c2375f2bf2c75aa3a39fefc0f032abb99141f556676b33b88669",
+        "tests/relevant_file_names.json": "980c9389ea61d207fbd498db6bd20368a361cf1f821546a7404e0deba728ecb0",
+        "solution/solve.sh": "4fca01048f485cf75b3fddf5f8864970fa13ecd184dc48b5609cb649010717eb",
+        "solution/gold.patch": "7a43911ab93ffa5fae670e903e8014e5e13cbd9a9701db500cdd5d62bb355915"
+      }
+    },
+    {
+      "upstream_id": "task-696719205599a51110d4b471",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "secdev_scapy",
+      "language": "Python",
+      "candidate_role": "session-scapy",
+      "description": "Centralize OpenFlow defaults and fix SOCKS port handling.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-696719205599a51110d4b471",
+      "coverage_tags": [
+        "source-read",
+        "packet",
+        "binary-value",
+        "binding"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "medium",
+      "author_initial_complexity": "Mid",
+      "reference_patch_file_count": 4,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "4f62e545cc1beac2504bc759c3ade01b0b4436bc",
+        "workspace": "/app",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_secdev_scapy_696719205599a51110d4b471_1.0@sha256:25fdcad3c51d95c79928fdbcb1c78aaaaf7548a5150844eb7c60cbf26f2bf233",
+        "derived_environment_sha256": "43011774b5205f67756277455c47c9dcb6ddb4622998548097e45416283077b1"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 21,
+        "rubric_count": 15,
+        "mandatory_rubric_count": 14,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results.",
+        "Prompt discusses test edits while also saying prepared tests must not be edited. Confirm the provided test patch supplies those changes."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "e9c00696c8840b50a9d0c6192c7ca16f5656f94184139a63a6afa12224303336",
+        "task.toml": "2ed8b785f157f4b7fbb7865a579031dbd7a72d4277bd48d1848b6d54a1887007",
+        "environment/Dockerfile": "43011774b5205f67756277455c47c9dcb6ddb4622998548097e45416283077b1",
+        "tests/config.json": "1303f638e377fa244f154550012cf9995e3f8f0160540323eaf6cacdc372f1e2",
+        "tests/test.sh": "c4e5f03a00d6b0df8ecfa7a778f09ea88e52e15bb2eb5845e0eec78622dfd618",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "5c89b19e560688fede81f8ec4eaf16d09d5cdb6c3d43ed4406ebdd522f5705b9",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "d6061b6684f9cf8e9b8f7e305cba6c713b111675c2080006142812ebf017e14b",
+        "tests/relevant_test_names.json": "357c6acfccf9133576ea3b844f0435ae790b6a38021cf8af1f41d034626d6f18",
+        "tests/relevant_file_names.json": "344a2951c14361e55d34d5d31e13a97a660f9a1fff3e9fdcadaab2c4a28fb14d",
+        "solution/solve.sh": "4fca01048f485cf75b3fddf5f8864970fa13ecd184dc48b5609cb649010717eb",
+        "solution/gold.patch": "0d96d5dccca5dfe7bcb4641e530af699a19bb19adcbc28832f86ea10c0bbe8d1"
+      }
+    },
+    {
+      "upstream_id": "task-697e7458be1623d850a8883b",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "secdev_scapy",
+      "language": "Python",
+      "candidate_role": "session-scapy",
+      "description": "Generalize ECU state comparison and serialization.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-697e7458be1623d850a8883b",
+      "coverage_tags": [
+        "source-read",
+        "state",
+        "ordering",
+        "serialization"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "medium",
+      "author_initial_complexity": "Mid",
+      "reference_patch_file_count": 1,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "b9203d18944b7f8894db44fee25e0106665574e6",
+        "workspace": "/app",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_secdev_scapy_697e7458be1623d850a8883b_1.0@sha256:9b68a3d33e66195bbf3ee4069b5a8051457f05d8c60e5c9e0ca425a973cce8c4",
+        "derived_environment_sha256": "0d6c879aee9f125559c6d27afa7b0695de9b8d623a3d73a8e9633e5e2cc27e65"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 18,
+        "rubric_count": 17,
+        "mandatory_rubric_count": 15,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "d088b885b430340609c80afcc1380a3df9716c5dec0e3ab0c650be86e98b5926",
+        "task.toml": "dfec924a3d69495377b279da80597b31be297c40135f621c33490c3f6d663c69",
+        "environment/Dockerfile": "0d6c879aee9f125559c6d27afa7b0695de9b8d623a3d73a8e9633e5e2cc27e65",
+        "tests/config.json": "69c5bccc117ae47fddd7b8a281bcbc231ed2e1c739f048c54f2f4663b59395b8",
+        "tests/test.sh": "c4e5f03a00d6b0df8ecfa7a778f09ea88e52e15bb2eb5845e0eec78622dfd618",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "ad023e6bde17c9259ab9a92e12cb50498dd7c83fe05d5ec1072d68f55b329cd1",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "ba1c7fd0d7dcaf6533ca41b3985212e65c3f84469115b6579f75844f1de19248",
+        "tests/relevant_test_names.json": "a09378c159ef7d8884746b37fbb6d925a0344e47096a2599b73d45374dccbe98",
+        "tests/relevant_file_names.json": "96c1ec3af7f41d6ac9c44ef683b73a038beddbfbe3c8a305cf6e3564d80cd406",
+        "solution/solve.sh": "4fca01048f485cf75b3fddf5f8864970fa13ecd184dc48b5609cb649010717eb",
+        "solution/gold.patch": "b4171e83f40935ece8697dfd3c1d8f339d5a5e0183d10a9c527150eda7e1ebca"
+      }
+    },
+    {
+      "upstream_id": "task-69d196f015a150488265afb6",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "secdev_scapy",
+      "language": "Python",
+      "candidate_role": "session-scapy",
+      "description": "Clean up protocol fields, lengths and bindings.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-69d196f015a150488265afb6",
+      "coverage_tags": [
+        "source-read",
+        "field-name",
+        "binary-value",
+        "platform-behavior"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "medium",
+      "author_initial_complexity": "Mid",
+      "reference_patch_file_count": 6,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "0d7b970af5c15e079cec86ab370aacb7e43950d3",
+        "workspace": "/app",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_secdev_scapy_69d196f015a150488265afb6_1.0@sha256:659d5ddb77606f785bc8e7298231c9c5f43bcf6e1ccddd143944c947c7d66d94",
+        "derived_environment_sha256": "b9f5841a349bc3687463e6e9633e8dbdb25176c49b89ec98615956615a5071a8"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 19,
+        "rubric_count": 15,
+        "mandatory_rubric_count": 15,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "74534e2f59cff64a2bfd6fa6341b1c603d3a3627e5685d56a5785845436dbac5",
+        "task.toml": "198801ecc022b4d28885772aac2873576bd79b2927ae0d2070bde85354a7f148",
+        "environment/Dockerfile": "b9f5841a349bc3687463e6e9633e8dbdb25176c49b89ec98615956615a5071a8",
+        "tests/config.json": "d1c48713e2313cd246a8730331b93934c2f9a65a03ba01b9dd6b4cd1d07769d1",
+        "tests/test.sh": "c4e5f03a00d6b0df8ecfa7a778f09ea88e52e15bb2eb5845e0eec78622dfd618",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "ad023e6bde17c9259ab9a92e12cb50498dd7c83fe05d5ec1072d68f55b329cd1",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "5ab77e23782185d3caf4d34cab3bad717a2360e24f5675e74bc56898f82194bf",
+        "tests/relevant_test_names.json": "56ae9883f029abb434c4a701a5d7be6d4d5da2c15c0595263b5c2597c185d2b0",
+        "tests/relevant_file_names.json": "1e1ff9c0f95a73be687b05eec74b3cb5cb78953a0bf5bd232056b7958b0279cc",
+        "solution/solve.sh": "4fca01048f485cf75b3fddf5f8864970fa13ecd184dc48b5609cb649010717eb",
+        "solution/gold.patch": "d85eacc0ca5feefda81c5a3bddb01c34a53377df01a5ce303b78c06923e830d8"
+      }
+    },
+    {
+      "upstream_id": "task-69d196f015a150488265afb8",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "secdev_scapy",
+      "language": "Python",
+      "candidate_role": "session-scapy",
+      "description": "Separate vendor-specific Wi-Fi element dispatch.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-69d196f015a150488265afb8",
+      "coverage_tags": [
+        "source-read",
+        "packet",
+        "inheritance",
+        "binary-value"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "medium",
+      "author_initial_complexity": "Mid",
+      "reference_patch_file_count": 1,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "b89c674ae3b418aa5647372f5032439fc949a0de",
+        "workspace": "/app",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_secdev_scapy_69d196f015a150488265afb8_1.0@sha256:098ed04102050841ff0d5c613820df72c9da629b14bb46926b18e06269f589a7",
+        "derived_environment_sha256": "9f9d7e7aac3948a3e1e0fe9d3159dfc830c36ba713f713b289ed563ee46622c2"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 5,
+        "rubric_count": 17,
+        "mandatory_rubric_count": 16,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "ef69cf02d4c083a80669b935c4e1fab99bc9dabdb74b8bda704efe02be32f776",
+        "task.toml": "f870dacb3d697635d8f77e35c568a7f261e40b18a2b070e316ae4971ace89346",
+        "environment/Dockerfile": "9f9d7e7aac3948a3e1e0fe9d3159dfc830c36ba713f713b289ed563ee46622c2",
+        "tests/config.json": "2c0c975831e27356a85031e54227af704d3358b0b4a66a53aae4813000d54fed",
+        "tests/test.sh": "c4e5f03a00d6b0df8ecfa7a778f09ea88e52e15bb2eb5845e0eec78622dfd618",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "ad023e6bde17c9259ab9a92e12cb50498dd7c83fe05d5ec1072d68f55b329cd1",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "7da02a8b317b480dfac9a471c095bbfb0391503f866fbe6776ec268f9d7e0b19",
+        "tests/relevant_test_names.json": "2af5c1ad03d8f10ad0e54eabeba43d6ec96cd2c91af8cb879b4c6051a8c41402",
+        "tests/relevant_file_names.json": "f5aeb73f57e6bbdb7780f13d8127ef620d2897ae9f7c8e3de34235c3f98a6739",
+        "solution/solve.sh": "4fca01048f485cf75b3fddf5f8864970fa13ecd184dc48b5609cb649010717eb",
+        "solution/gold.patch": "c3ed97dc3babf47f7579ca3dc769ff0da06d399a6a53d0a1573e012291de5e5a"
+      }
+    },
+    {
+      "upstream_id": "task-696719205599a51110d4b449",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "grafana_k6",
+      "language": "Go",
+      "candidate_role": "session-k6",
+      "description": "Run module source directly without a SetMain prerequisite.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-696719205599a51110d4b449",
+      "coverage_tags": [
+        "source-read",
+        "module-cache",
+        "go-error"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "easy",
+      "author_initial_complexity": "Trivial",
+      "reference_patch_file_count": 2,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "0450bb473cdee9e163b3b215bd846335d4f589a5",
+        "workspace": "/workspace",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_grafana_k6_696719205599a51110d4b449_1.0@sha256:0cce1fc250c9c99fbe541bba33efe35fc82f0d71169bf762c71cba56cd6c0ef6",
+        "derived_environment_sha256": "b64a6dc4cb507c0d34effcd0d1f8c71c7023b13d632efc22e7fe69940857ae43"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 8,
+        "rubric_count": 11,
+        "mandatory_rubric_count": 9,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results.",
+        "Build uses the pinned image plus a Go toolchain preparation layer; preflight the offline vendored build and any browser-test dependencies."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "0c897c453e2be9da863f7c0f8b55325205b0709b223f7700b72e61a23a02d86d",
+        "task.toml": "985677b2e90ec23fa8768387fc6f5c9fd6dc28498aa5343b059990cf2ce9a45d",
+        "environment/Dockerfile": "b64a6dc4cb507c0d34effcd0d1f8c71c7023b13d632efc22e7fe69940857ae43",
+        "tests/config.json": "9a46603c20286c9d281cf6362fee39b9d81b51b2516f5d51546bfb3defe88811",
+        "tests/test.sh": "232790f2632d00cfdb8e01325f4e0fd767ac724ccf813f242047fc8e29bc8fb9",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "731b95c088b4f717e01cf45392c811f051e48dbf2044b34ce7791ec7f2ccd834",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "cc2c7e9d3dbc3d9fd6fc633fa30647fe1dd88bf13e632b62997849f5a5a4a9ea",
+        "tests/relevant_test_names.json": "26db6e48fe9a047e5e12d4130888097acebe9fb51cd1e1958c7432c79858c051",
+        "tests/relevant_file_names.json": "de0fc97e71b34ae552f6806c5929d9eaef2dc789eb13be33198261418e740767",
+        "solution/solve.sh": "9b2eee720052c8aae041cc84ed4c2eaf8aa2ff36cffd5b59be9da71ec7567e18",
+        "solution/gold.patch": "44954c5599b120cab1c8f0b337b63deed01229313e40749b3587f1d0d3e2654a"
+      }
+    },
+    {
+      "upstream_id": "task-697e7458be1623d850a88832",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "grafana_k6",
+      "language": "Go",
+      "candidate_role": "session-k6",
+      "description": "Separate runtime flag parsing, environment and validation.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-697e7458be1623d850a88832",
+      "coverage_tags": [
+        "source-read",
+        "cli-output",
+        "environment-variable",
+        "precedence"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "medium",
+      "author_initial_complexity": "Mid",
+      "reference_patch_file_count": 1,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "f03323261de4667b8f10bf4a1b33343ebc4f3a2b",
+        "workspace": "/workspace",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_grafana_k6_697e7458be1623d850a88832_1.0@sha256:2c441589cb06307f180af9030ecc540f4e7a6796ac096c5ac2f3064f060a9d1c",
+        "derived_environment_sha256": "0da18ff6c8f54fe17fa1f2544d8b4729cec53d0192f4f8565cce4750ab881e13"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 33,
+        "rubric_count": 10,
+        "mandatory_rubric_count": 9,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results.",
+        "Build uses the pinned image plus a Go toolchain preparation layer; preflight the offline vendored build and any browser-test dependencies."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "a85edc1233f2657823072d4051e19ea6ea14115ec6cac102e78418f4a314ed54",
+        "task.toml": "66c7c0879602f2108c668704ade67da4e6ce25f4b7adf2faa72f1344a85f038d",
+        "environment/Dockerfile": "0da18ff6c8f54fe17fa1f2544d8b4729cec53d0192f4f8565cce4750ab881e13",
+        "tests/config.json": "5560e3f23326a84b10b19681143b70d8b77f0539a93cbb633a16a744b476ae07",
+        "tests/test.sh": "232790f2632d00cfdb8e01325f4e0fd767ac724ccf813f242047fc8e29bc8fb9",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "3066767825c9d38970b308a074f885e2db4727efbcf407ccdec6bac67ca2ec9c",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "276f4160edbb85bd9fda3e323dd45d355b422696300f763705da7934db458540",
+        "tests/relevant_test_names.json": "9740886e640faddf005a44eb8f23d85a0c2f11ea33335dc6899f484e3409824a",
+        "tests/relevant_file_names.json": "1a89e5e2fc2d96264a7e10ee654aacdd597a77e66522d5b98654360330fdab73",
+        "solution/solve.sh": "9b2eee720052c8aae041cc84ed4c2eaf8aa2ff36cffd5b59be9da71ec7567e18",
+        "solution/gold.patch": "63373423c91c3fdccd17b3e278d28644e6be8c49c1c0cf8e141352b6eb916b86"
+      }
+    },
+    {
+      "upstream_id": "task-696719205599a51110d4b43d",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "grafana_k6",
+      "language": "Go",
+      "candidate_role": "session-k6",
+      "description": "Separate network metrics from iteration metrics.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-696719205599a51110d4b43d",
+      "coverage_tags": [
+        "source-read",
+        "numeric-metric",
+        "operation-order"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "medium",
+      "author_initial_complexity": "Mid",
+      "reference_patch_file_count": 2,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "55eb8bca07286ccf4f14e417e07de491f5912acc",
+        "workspace": "/src",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_grafana_k6_696719205599a51110d4b43d_1.0@sha256:0a2bf9ca2050f5fa680309562573d80cc6e3a11bcb4e0213588fd280fa6ad28f",
+        "derived_environment_sha256": "27cf18231aae078bb2a0a62a12ab5fd2798830664671d838a891847fd12eb679"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 10,
+        "rubric_count": 15,
+        "mandatory_rubric_count": 12,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results.",
+        "Build uses the pinned image plus a Go toolchain preparation layer; preflight the offline vendored build and any browser-test dependencies."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "e51e2dcdf63ee19df4b8e2b4f8d93872b61c108bdd2299a7965225a7bccf0991",
+        "task.toml": "66c7c0879602f2108c668704ade67da4e6ce25f4b7adf2faa72f1344a85f038d",
+        "environment/Dockerfile": "27cf18231aae078bb2a0a62a12ab5fd2798830664671d838a891847fd12eb679",
+        "tests/config.json": "2d2fe708259f21bee212d95a744efbbbd7ace1e4171f92fc2963ef23afb63786",
+        "tests/test.sh": "c3b333fe55bd19e29e7760b25cc280dc811a6626f501efda9998f6d4e90b6379",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "39c21df8538b754213117c1864f5138eb68be5ec47209dcbc4c1654359f36775",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "1a15d1c3fd78758953ecb1da5ac510b174c797b89c8f78a2f153d20455cec1bd",
+        "tests/relevant_test_names.json": "8b3e7903a664e2eccfcf01d434caa6d4d4e7dff6694996be15045151545cd745",
+        "tests/relevant_file_names.json": "1daba2cc3f2fca97d0fbe8ed74decdcedddcc83b9957c8c3c4c7a4ec3ccd164e",
+        "solution/solve.sh": "4b302f514b7669c5d9c45c5892619d36ac32df143c1040f34b6ab1f415eb0a8b",
+        "solution/gold.patch": "e5f4d740de44cfafdd38aec0a1316a11e52a6baf2050dab366500264bb4dfc89"
+      }
+    },
+    {
+      "upstream_id": "task-696719205599a51110d4b435",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "grafana_k6",
+      "language": "Go",
+      "candidate_role": "session-k6",
+      "description": "Inline redundant browser locator wrappers.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-696719205599a51110d4b435",
+      "coverage_tags": [
+        "source-read",
+        "browser-api",
+        "test-log"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "medium",
+      "author_initial_complexity": "Mid",
+      "reference_patch_file_count": 1,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "4f495003fafe0d1c49e8745a00a14872d648c0fd",
+        "workspace": "/src",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_grafana_k6_696719205599a51110d4b435_1.0@sha256:ce0fb3fea9285081836ce4f4882714817261fbbcb7c94431911df43fcae199e5",
+        "derived_environment_sha256": "9308ee0e887156131a9b6e9b5361e04338c7979df432aac32432a90eb712436e"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 37,
+        "rubric_count": 10,
+        "mandatory_rubric_count": 10,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results.",
+        "Build uses the pinned image plus a Go toolchain preparation layer; preflight the offline vendored build and any browser-test dependencies."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "24e38c55f25a7f29293258a3dde0e568bab834cf039640e8243fa0fdf9e96dc8",
+        "task.toml": "66c7c0879602f2108c668704ade67da4e6ce25f4b7adf2faa72f1344a85f038d",
+        "environment/Dockerfile": "9308ee0e887156131a9b6e9b5361e04338c7979df432aac32432a90eb712436e",
+        "tests/config.json": "c1ae486791a9135104321254d0c698a034a257309f750a8ff3f1bfc288eb8b86",
+        "tests/test.sh": "c3b333fe55bd19e29e7760b25cc280dc811a6626f501efda9998f6d4e90b6379",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "5e7616b8e07f40b957e959cabd367f528599f174a836be9214f2a04232718bb1",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "e6bff7431fcf6f4709e3029521e700d17c4c1e611d51f310b5e602b0415a376c",
+        "tests/relevant_test_names.json": "32f9359c47150306d9077652c73927d3af658fb479c9f07adf95af8360aff1df",
+        "tests/relevant_file_names.json": "aae31c89220da9ceb3c878015a5b7a2a5525a59dfc232ae76170206785d4f359",
+        "solution/solve.sh": "4b302f514b7669c5d9c45c5892619d36ac32df143c1040f34b6ab1f415eb0a8b",
+        "solution/gold.patch": "2965a998f4827610494b02c1c3f596a62a6dfd2980fbd6c4812e3979b14d3bbd"
+      }
+    },
+    {
+      "upstream_id": "task-696719205599a51110d4b439",
+      "source": "swe-atlas",
+      "subset": "rf",
+      "repository": "grafana_k6",
+      "language": "Go",
+      "candidate_role": "session-k6",
+      "description": "Reuse the shared null-or-undefined checks.",
+      "task_url": "https://github.com/scaleapi/SWE-Atlas/tree/49e4af3b6c803dd54a1cd60ead703aac25de4e21/data/rf/task-696719205599a51110d4b439",
+      "coverage_tags": [
+        "source-read",
+        "repetition",
+        "multi-file",
+        "go-error"
+      ],
+      "coverage_evidence": "Inferred from instructions and verifier metadata; agent tool output has not been measured.",
+      "author_difficulty": "medium",
+      "author_initial_complexity": "Mid",
+      "reference_patch_file_count": 10,
+      "reference_scope_note": "Reference patch size describes the requested change, not expected agent time or token use.",
+      "duration_band": null,
+      "published_baseline": null,
+      "upstream_snapshot": {
+        "base_commit": "d0abb73c8b1511f5cc20dc9441fa74d11d19f568",
+        "workspace": "/src",
+        "base_image": "ghcr.io/scaleapi/swe-atlas:swe_atlas_RF_grafana_k6_696719205599a51110d4b439_1.0@sha256:1cdc3d4439933634fece3c39e6a850443029afd20a7d940bdc2d740264d8e1a9",
+        "derived_environment_sha256": "fb6579e34087a899052d829f55b02dea85efe1c86c631aa62ccf4d01eb539d81"
+      },
+      "upstream_limits": {
+        "agent_timeout_sec": 10800,
+        "verifier_timeout_sec": 7200,
+        "build_timeout_sec": 1800
+      },
+      "upstream_resources": {
+        "cpus": 16,
+        "memory_mb": 16384,
+        "storage_mb": 20480
+      },
+      "network": {
+        "agent_network_mode": "allowlist",
+        "allowed_hosts": [
+          "pypi.org",
+          "files.pythonhosted.org",
+          "deb.debian.org",
+          "security.debian.org",
+          "ftp.debian.org",
+          "snapshot.debian.org",
+          "archive.ubuntu.com",
+          "security.ubuntu.com",
+          "ports.ubuntu.com",
+          "dl-cdn.alpinelinux.org",
+          "go.dev",
+          "dl.google.com",
+          "registry.npmjs.org",
+          "registry.yarnpkg.com",
+          "nodejs.org"
+        ]
+      },
+      "grading": {
+        "kind": "programmatic-plus-llm-rubrics",
+        "native_reward": "Binary pass when relevant-test reward is 1 and must_have_pass is true; retain rubric aggregate separately.",
+        "relevant_test_name_count": 50,
+        "rubric_count": 18,
+        "mandatory_rubric_count": 17,
+        "default_judge_expression": "${EVAL_MODEL:-anthropic/claude-opus-4-5-20251101}",
+        "default_judge_is_selected_for_our_runs": false,
+        "preflight_status": "pending"
+      },
+      "preflight_notes": [
+        "Verify expected relevant tests were actually collected and executed; record full-suite regression results separately.",
+        "Keep mandatory rubric outcomes, judge errors and native reward separate in results.",
+        "Build uses the pinned image plus a Go toolchain preparation layer; preflight the offline vendored build and any browser-test dependencies."
+      ],
+      "source_file_sha256": {
+        "instruction.md": "5df0196601a3b35da922e7ee0a6c124983836a04296ae570ac0906800342405a",
+        "task.toml": "66c7c0879602f2108c668704ade67da4e6ce25f4b7adf2faa72f1344a85f038d",
+        "environment/Dockerfile": "fb6579e34087a899052d829f55b02dea85efe1c86c631aa62ccf4d01eb539d81",
+        "tests/config.json": "a99efa8e20de50eacd326dd7b421bdba5ebdff7629ea626b8e6a5c268f473912",
+        "tests/test.sh": "c3b333fe55bd19e29e7760b25cc280dc811a6626f501efda9998f6d4e90b6379",
+        "tests/compare_test_runs.py": "3ecc15f9dbe00ff862ffbc6da56c08082f17bea58465261a42c2a489c0d43d8a",
+        "tests/master_validator_script.sh": "561863e82f6e4c8767f6758b14c438b158de2e03be04b9776ef5ccbe9ad2cee2",
+        "tests/run_script.sh": "5e7616b8e07f40b957e959cabd367f528599f174a836be9214f2a04232718bb1",
+        "tests/evaluate_rubrics.py": "b1bb41a97870cba56ab852f8422944c01ce6f6924d630aa2a729892e5bd5ddb0",
+        "tests/rubrics.json": "f3d18d27b7662f3098e0463c376195a6a1c4258a53d122082d467277ea82e10a",
+        "tests/relevant_test_names.json": "708985bb9e8a3f5874f5a8536b17049fb9c8308e735d95f82c577dfd1509b8b0",
+        "tests/relevant_file_names.json": "d878faf8b56c8a923eebeb9b775983c2dda2bca893f9ee4347d814ff07ff8e22",
+        "solution/solve.sh": "4b302f514b7669c5d9c45c5892619d36ac32df143c1040f34b6ab1f415eb0a8b",
+        "solution/gold.patch": "c0e1e32b9af95ddc74cf14a9d04e534f169cc2d50248855f6d00f6589ddc30b6"
+      }
+    }
+  ],
+  "optional_session_groups": [
+    {
+      "id": "session-scapy-candidate-v1",
+      "status": "optional-for-review",
+      "repository": "secdev_scapy",
+      "ticket_ids": [
+        "task-694b4b99829f00e24fd118a1",
+        "task-696719205599a51110d4b471",
+        "task-697e7458be1623d850a8883b",
+        "task-69d196f015a150488265afb6",
+        "task-69d196f015a150488265afb8"
+      ],
+      "shared_conversation": true,
+      "filesystem_policy": "Fresh task-specific snapshot per ticket; changes do not accumulate.",
+      "activation": "Only after isolated baseline calibration establishes a suitable session budget."
+    },
+    {
+      "id": "session-k6-candidate-v1",
+      "status": "optional-for-review",
+      "repository": "grafana_k6",
+      "ticket_ids": [
+        "task-696719205599a51110d4b449",
+        "task-697e7458be1623d850a88832",
+        "task-696719205599a51110d4b43d",
+        "task-696719205599a51110d4b435",
+        "task-696719205599a51110d4b439"
+      ],
+      "shared_conversation": true,
+      "filesystem_policy": "Fresh task-specific snapshot per ticket; changes do not accumulate.",
+      "activation": "Only after isolated baseline calibration establishes a suitable session budget."
+    }
+  ]
+}
